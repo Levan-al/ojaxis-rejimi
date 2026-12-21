@@ -561,7 +561,10 @@ footer{color:var(--muted);font-size:.8rem;padding:10px 0 calc(28px + var(--safe-
       <button class="btn" id="testNotif" type="button">ტესტური შეხსენება</button>
       <button class="btn" id="testSound" type="button">ხმის ტესტი</button>
     </div>
-    <p class="small">შეხსენებები მუშაობს, სანამ აპლიკაცია ბრაუზერში ღიაა.</p>
+    <p class="small" id="notifHelp">ტელეფონის შეტყობინება გამოჩნდება, სანამ აპი ღიაა. დახურულ აპში და დაბლოკილ ეკრანზე შეხსენებისთვის საჭიროა Android აპი.</p>
+    <div class="row noprint" id="apkRow" style="margin-top:8px">
+      <a class="btn primary" id="apkLink" href="https://github.com/Levan-al/ojaxis-rejimi/releases/latest/download/ojaxis-rejimi.apk">⬇️ Android აპის ჩამოტვირთვა</a>
+    </div>
   </div>
 
   <div class="card">
@@ -755,6 +758,7 @@ function load(){
 let S=load();
 function save(){
   try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('შენახვა ვერ მოხერხდა — გაათავისუფლეთ სივრცე')}
+  scheduleNativeReminders();
 }
 
 const pad=n=>String(n).padStart(2,'0');
@@ -836,17 +840,38 @@ function updateNotifUI(){
   const perm=notifSupported()?Notification.permission:'unsupported';
   const on=S.notifEnabled&&perm==='granted';
   let text;
-  if(perm==='unsupported') text='ბრაუზერი შეტყობინებებს არ უჭერს მხარს (ხმოვანი შეხსენება მაინც მუშაობს)';
+  if(isNativeApp()){
+    text=S.notifEnabled?'🔔 შეხსენებები ჩართულია':'შეხსენებები გამორთულია';
+  }else if(perm==='unsupported') text='ბრაუზერი შეტყობინებებს არ უჭერს მხარს (ხმოვანი შეხსენება მაინც მუშაობს)';
   else if(perm==='denied') text='შეტყობინებები დაბლოკილია ბრაუზერში';
   else text=on?'🔔 შეტყობინებები ჩართულია':'შეტყობინებები გამორთულია';
   const st=$('#notifStatus'); if(st) st.textContent=text;
   const btn=$('#notifToggle');
   if(btn){
-    btn.textContent=on?'გამორთვა':'ჩართვა';
-    btn.className='btn sm '+(on?'':'primary');
+    const enabled=isNativeApp()?S.notifEnabled:on;
+    btn.textContent=enabled?'გამორთვა':'ჩართვა';
+    btn.className='btn sm '+(enabled?'':'primary');
   }
+  const help=$('#notifHelp');
+  if(help){
+    help.textContent=isNativeApp()
+      ? 'შეხსენება მოვა დახურულ აპშიც და დაბლოკილ ეკრანზეც.'
+      : 'ტელეფონის შეტყობინება გამოჩნდება, სანამ აპი ღიაა. დახურულ აპში და დაბლოკილ ეკრანზე შეხსენებისთვის დააყენეთ Android აპი.';
+  }
+  const apkRow=$('#apkRow');
+  if(apkRow) apkRow.style.display=isNativeApp()?'none':'';
 }
 async function toggleNotifs(){
+  if(isNativeApp()){
+    if(S.notifEnabled){
+      S.notifEnabled=false; save();
+      await syncNativeReminders();
+      toast('შეტყობინებები გამორთულია'); updateNotifUI(); return;
+    }
+    const ok=await enableNativeReminders();
+    toast(ok?'შეტყობინებები ჩართულია':'ნებართვა არ მიიღეს');
+    updateNotifUI(); return;
+  }
   if(!notifSupported()){toast('ბრაუზერი შეტყობინებებს არ უჭერს მხარს');updateNotifUI();return}
   if(S.notifEnabled&&Notification.permission==='granted'){
     S.notifEnabled=false; save(); toast('შეტყობინებები გამორთულია'); updateNotifUI(); return;
@@ -858,16 +883,126 @@ async function toggleNotifs(){
   updateNotifUI();
 }
 $('#notifToggle').onclick=toggleNotifs;
+const isNativeApp=()=>!!(window.Capacitor&&typeof Capacitor.isNativePlatform==='function'&&Capacitor.isNativePlatform());
+const nativeLocalNotes=()=>window.Capacitor?.Plugins?.LocalNotifications||null;
+
+async function showSystemNotification(title,body,tag){
+  if(!S.notifEnabled||!notifSupported()||Notification.permission!=='granted') return;
+  const icon=new URL('./icons/icon-192.png',location.href).href;
+  try{
+    if(navigator.serviceWorker){
+      const reg=await navigator.serviceWorker.ready;
+      await reg.showNotification(title,{
+        body,tag,icon,badge:icon,renotify:true,requireInteraction:false,
+        data:{url:'./index.html'}
+      });
+      return;
+    }
+  }catch(e){}
+  try{
+    const n=new Notification(title,{body,tag,icon});
+    n.onclick=()=>{window.focus();n.close()};
+  }catch(e){}
+}
+
 function sendReminder(title,body,tag){
   toast(`${title} — ${body}`);
   playAlarm();
-  if(S.notifEnabled&&notifSupported()&&Notification.permission==='granted'){
-    try{
-      const n=new Notification(title,{body,tag,icon:'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y="80" font-size="80">⏰</text></svg>'});
-      n.onclick=()=>{window.focus();n.close()};
-      setTimeout(()=>n.close(),15000);
-    }catch(e){}
+  // Native app schedules lock-screen alarms separately, so avoid a second banner while it is open.
+  if(!isNativeApp()) showSystemNotification(title,body,tag);
+}
+
+function notifId(key){
+  let h=0;
+  for(let i=0;i<key.length;i++) h=((h<<5)-h+key.charCodeAt(i))|0;
+  const id=Math.abs(h)%2147483646;
+  return id||1;
+}
+
+function reminderFireDate(dateStr,start,lead){
+  const d=parse(dateStr);
+  const mins=toM(start)-lead;
+  d.setHours(0,0,0,0);
+  d.setMinutes(mins);
+  return d;
+}
+
+let nativeScheduleTimer=null;
+function scheduleNativeReminders(){
+  if(!isNativeApp()) return;
+  clearTimeout(nativeScheduleTimer);
+  nativeScheduleTimer=setTimeout(()=>{syncNativeReminders().catch(()=>{})},400);
+}
+
+async function syncNativeReminders(){
+  const LN=nativeLocalNotes();
+  if(!LN) return;
+  try{
+    await LN.createChannel({
+      id:'reminders',
+      name:'ოჯახის შეხსენებები',
+      description:'დღის განრიგის შეხსენებები',
+      importance:5,
+      visibility:1,
+      vibration:true,
+      lights:true
+    });
+  }catch(e){}
+
+  const pending=await LN.getPending();
+  const ids=(pending.notifications||[]).map(n=>({id:n.id}));
+  if(ids.length) await LN.cancel({notifications:ids});
+
+  if(!S.notifEnabled) return;
+  const perm=await LN.checkPermissions();
+  if(perm.display!=='granted') return;
+
+  const now=Date.now();
+  const notes=[];
+  for(let dayOffset=0; dayOffset<3; dayOffset++){
+    const date=iso(addDays(new Date(),dayOffset));
+    const done=S.checks[date]||{};
+    itemsFor(date).forEach(x=>{
+      if(done[x.id]) return;
+      let fire=reminderFireDate(date,x.s,S.lead||0);
+      // If the lead window already started but the task is still upcoming, fire shortly.
+      if(fire.getTime()<=now){
+        const start=reminderFireDate(date,x.s,0);
+        if(start.getTime()>now+15000) fire=new Date(now+5000);
+        else return;
+      }
+      const key=date+'|'+x.id;
+      const diff=Math.max(0,Math.round((reminderFireDate(date,x.s,0)-fire)/60000));
+      notes.push({
+        id:notifId(key),
+        title:`⏰ ${x.s} · ${x.t}`,
+        body:`${WHO[x.w]}${diff>0?` — ${diff} წუთში`:' — ახლა'}`,
+        channelId:'reminders',
+        schedule:{at:fire,allowWhileIdle:true},
+        extra:{key,date,id:x.id}
+      });
+    });
   }
+  if(notes.length) await LN.schedule({notifications:notes});
+}
+
+async function enableNativeReminders(){
+  const LN=nativeLocalNotes();
+  if(!LN) return false;
+  let perm=await LN.checkPermissions();
+  if(perm.display!=='granted') perm=await LN.requestPermissions();
+  if(perm.display!=='granted') return false;
+  try{
+    if(LN.checkExactNotificationSetting){
+      const exact=await LN.checkExactNotificationSetting();
+      if(exact.exact_alarm && exact.exact_alarm!=='granted' && LN.changeExactNotificationSetting){
+        await LN.changeExactNotificationSetting();
+      }
+    }
+  }catch(e){}
+  S.notifEnabled=true; save();
+  await syncNativeReminders();
+  return true;
 }
 function checkReminders(){
   const now=new Date(), date=iso(now), nowM=now.getHours()*60+now.getMinutes();
@@ -1470,7 +1605,24 @@ $('#tGirl').onchange=e=>{S.target.girl=+e.target.value||null;save();renderGrowth
 $('#tBoy').onchange=e=>{S.target.boy=+e.target.value||null;save();renderGrowth()};
 $('#phAna').onchange=e=>{S.phones.ana=e.target.value.trim();save();renderAlerts();toast('ნომერი შეინახა')};
 $('#phLevan').onchange=e=>{S.phones.levan=e.target.value.trim();save();renderAlerts();toast('ნომერი შეინახა')};
-$('#testNotif').onclick=()=>{
+$('#testNotif').onclick=async()=>{
+  if(isNativeApp()){
+    const ok=S.notifEnabled||await enableNativeReminders();
+    updateNotifUI();
+    if(!ok){toast('ნებართვა არ მიიღეს');return}
+    const LN=nativeLocalNotes();
+    try{
+      await LN.schedule({notifications:[{
+        id:99,
+        title:'ტესტი',
+        body:'შეხსენება მუშაობს ✓',
+        channelId:'reminders',
+        schedule:{at:new Date(Date.now()+3000),allowWhileIdle:true}
+      }]});
+      toast('3 წამში მოვა სატესტო შეტყობინება — შეგიძლიათ აპი დახუროთ');
+    }catch(e){toast('სატესტო შეტყობინება ვერ გაიგზავნა')}
+    return;
+  }
   if(notifSupported()&&Notification.permission==='default'){
     Notification.requestPermission().then(p=>{
       S.notifEnabled=p==='granted'; save(); updateNotifUI();
@@ -1632,6 +1784,11 @@ function renderAll(){
 }
 const gDate=$('#gDate'); if(gDate) gDate.value=iso(new Date());
 renderAll();
+if(isNativeApp()){
+  if(S.notifEnabled) enableNativeReminders().then(()=>updateNotifUI());
+  else syncNativeReminders();
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden) scheduleNativeReminders()});
+}
 checkReminders();
 setInterval(checkReminders,15000);
 setInterval(()=>{if(viewDate===iso(new Date())) renderToday()},30000);

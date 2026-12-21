@@ -1,0 +1,17 @@
+{
+  "appId": "ge.ojaxi.rejimi",
+  "appName": "ოჯახის რეჟიმი",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_notify",
+      "iconColor": "#1e3a5f"
+    }
+  }
+}

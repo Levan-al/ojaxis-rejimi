@@ -1,0 +1,17 @@
+{
+  "name": "ojaxis-rejimi",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Family daily routine PWA and Android app",
+  "scripts": {
+    "copy:www": "node scripts/copy-www.js",
+    "sync": "npm run copy:www && npx cap sync android",
+    "apk": "npm run sync && cd android && gradlew.bat assembleDebug"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/cli": "^9.2.0",
+    "@capacitor/core": "^9.2.0",
+    "@capacitor/local-notifications": "^9.0.1"
+  }
+}

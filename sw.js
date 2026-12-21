@@ -1,4 +1,4 @@
-const CACHE = "ojaxis-rejimi-v10";
+const CACHE = "ojaxis-rejimi-v11";
 const ASSETS = [
   "./",
   "./index.html",
@@ -63,5 +63,16 @@ self.addEventListener("fetch", (event) => {
 
     const fresh = await network;
     return fresh || Response.error();
+  })());
+});
+
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+  event.waitUntil((async () => {
+    const windows = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+    for (const client of windows) {
+      if ("focus" in client) return client.focus();
+    }
+    if (self.clients.openWindow) return self.clients.openWindow("./index.html");
   })());
 });

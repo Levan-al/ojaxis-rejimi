@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">ოჯახის რეჟიმი</string>
+    <string name="title_activity_main">ოჯახის რეჟიმი</string>
+    <string name="package_name">ge.ojaxi.rejimi</string>
+    <string name="custom_url_scheme">ge.ojaxi.rejimi</string>
+</resources>
