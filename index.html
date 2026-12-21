@@ -1,0 +1,1644 @@
+<!doctype html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1e3a5f" id="themeColor">
+<meta name="description" content="ოჯახის ყოველდღიური რეჟიმი — განრიგი, შეხსენებები, WhatsApp, ძილი, კვება, ზრდა">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ოჯახის რეჟიმი">
+<meta name="application-name" content="ოჯახის რეჟიმი">
+<meta name="msapplication-TileColor" content="#1e3a5f">
+<meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<title>ოჯახის რეჟიმი</title>
+<style>
+:root{
+  --ink:#1f2d3d;--muted:#64748b;--bg:#f2f5f9;--card:#fff;--line:#dfe6ee;
+  --blue:#2563eb;--blue-soft:#dbeafe;--warn:#fff6e0;--danger:#fff0f0;
+  --ok:#ecfdf5;--ok-text:#047857;--shadow:0 1px 3px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.04);
+  --radius:14px;--header:#1e3a5f;--wa:#25d366;--wa-hover:#1eb856;--wa-soft:#dcfce7;
+  --amber:#f59e0b;--amber-soft:#fef3c7;
+  --safe-b:env(safe-area-inset-bottom,0px);--safe-t:env(safe-area-inset-top,0px);
+}
+[data-theme="dark"]{
+  --ink:#e8eef6;--muted:#94a3b8;--bg:#0f172a;--card:#1e293b;--line:#334155;
+  --blue:#3b82f6;--blue-soft:#1e3a5f;--warn:#422006;--danger:#450a0a;
+  --ok:#064e3b;--ok-text:#6ee7b7;--shadow:0 1px 3px rgba(0,0,0,.35);
+  --header:#0f172a;--wa-soft:#14532d;--amber-soft:#78350f;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100dvh;transition:background .2s;padding-bottom:var(--safe-b)}
+header{background:linear-gradient(135deg,var(--header),#2f5d8a);color:#fff;padding:calc(14px + var(--safe-t)) 16px 14px;position:relative;overflow:hidden}
+header::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 20%,rgba(255,255,255,.08),transparent 60%);pointer-events:none}
+header h1{margin:0 0 2px;font-size:clamp(1.25rem,4vw,1.75rem);font-weight:700;position:relative;z-index:1}
+header p{margin:0;color:#dbe7f3;font-size:.88rem;position:relative;z-index:1}
+.header-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;font-size:.78rem;color:#b9cfe6;position:relative;z-index:1}
+.header-meta span{display:inline-flex;align-items:center;gap:4px}
+.wrap{max-width:1080px;margin:auto;padding:0 12px}
+nav{display:flex;gap:6px;overflow-x:auto;padding:10px 0;position:sticky;top:0;background:var(--bg);z-index:10;scrollbar-width:none;transition:background .2s,box-shadow .2s;border-bottom:1px solid transparent}
+nav.scrolled{box-shadow:0 2px 8px rgba(0,0,0,.06);border-bottom-color:var(--line)}
+nav::-webkit-scrollbar{display:none}
+nav button,.btn,a.btn{border:0;border-radius:10px;padding:8px 13px;background:var(--line);color:var(--ink);font:inherit;font-weight:600;cursor:pointer;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;gap:4px;transition:background .15s,transform .1s,box-shadow .15s}
+nav button.on,.btn.primary{background:var(--blue);color:#fff}
+nav button{position:relative}
+.dot{position:absolute;top:5px;right:5px;width:8px;height:8px;border-radius:50%;background:var(--wa);display:none;animation:pulse 2s infinite}
+nav button.has-dot .dot{display:block}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.6;transform:scale(1.3)}}
+.btn.wa{background:var(--wa);color:#fff}
+.btn.wa:hover{background:var(--wa-hover)}
+.btn.danger{background:var(--danger);color:#b91c1c}
+[data-theme="dark"] .btn.danger{color:#fca5a5}
+.btn.amber{background:var(--amber-soft);color:#92400e}
+[data-theme="dark"] .btn.amber{color:#fde68a}
+.btn.sm{padding:5px 10px;font-size:.85rem}
+.btn.icon{padding:5px 9px;font-size:1rem;line-height:1}
+.btn:active{transform:scale(.97)}
+.panel{display:none;animation:fadeIn .2s}
+.panel.on{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;margin:0 0 12px;box-shadow:var(--shadow);transition:background .2s,border-color .2s}
+h2{font-size:1.1rem;margin:0 0 10px}h3{font-size:.95rem;margin:12px 0 6px}
+.small{font-size:.85rem;color:var(--muted)}
+.notice{background:var(--warn);border:1px solid #f0d89a;border-radius:10px;padding:9px 11px;margin:8px 0;font-size:.9rem}
+[data-theme="dark"] .notice{border-color:#854d0e}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.between{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.metric{background:var(--blue-soft);border-radius:12px;padding:11px;transition:background .2s}
+.metric strong{display:block;font-size:1.25rem}
+.metric.good{background:var(--ok);color:var(--ok-text)}
+.metric.amber{background:var(--amber-soft);color:#92400e}
+[data-theme="dark"] .metric.amber{color:#fde68a}
+label{display:block;font-weight:600;margin:5px 0 3px}
+input,select,textarea{width:100%;padding:9px;border:1px solid var(--line);border-radius:9px;font:inherit;background:var(--card);color:var(--ink);transition:border-color .15s}
+input:focus,select:focus,textarea:focus{border-color:var(--blue);outline:none;box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+input[type=checkbox]{width:auto;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #93c5fd;outline-offset:1px}
+.item{display:flex;gap:10px;padding:10px 6px;border-bottom:1px solid var(--line);align-items:flex-start;border-radius:10px;transition:background .2s}
+.item:last-child{border-bottom:0}
+.item time{min-width:96px;font-weight:700;color:var(--blue);font-variant-numeric:tabular-nums;font-size:.92rem}
+.item small{display:block;color:var(--muted)}
+.item input[type=checkbox]{width:20px;height:20px;margin-top:3px;accent-color:var(--blue);flex:0 0 auto;cursor:pointer}
+.item .body{flex:1;min-width:0}
+.item.now{background:var(--blue-soft);box-shadow:inset 3px 0 0 var(--blue)}
+.item.soon{background:var(--amber-soft)}
+.item.past{opacity:.55}
+.item.done{opacity:.7}
+.item.done b{text-decoration:line-through}
+.tag{display:inline-block;font-size:.72rem;padding:1px 7px;border-radius:99px;margin-left:5px;background:var(--line);vertical-align:middle;font-weight:600}
+.t-boy{background:#dcfce7;color:#166534}.t-girl{background:#fce7f3;color:#9d174d}
+.t-ana{background:#ede9fe;color:#5b21b6}.t-levan{background:#e0f2fe;color:#0369a1}
+.t-adult{background:#fef3c7;color:#92400e}.t-all{background:#e0e7ff;color:#3730a3}
+[data-theme="dark"] .t-boy{background:#14532d;color:#86efac}
+[data-theme="dark"] .t-girl{background:#831843;color:#f9a8d4}
+[data-theme="dark"] .t-ana{background:#4c1d95;color:#c4b5fd}
+[data-theme="dark"] .t-levan{background:#0c4a6e;color:#7dd3fc}
+[data-theme="dark"] .t-adult{background:#78350f;color:#fde68a}
+[data-theme="dark"] .t-all{background:#312e81;color:#a5b4fc}
+.progress-wrap{background:var(--line);border-radius:99px;height:10px;overflow:hidden;margin:8px 0}
+.progress-bar{height:100%;background:linear-gradient(90deg,var(--blue),#60a5fa);border-radius:99px;transition:width .4s ease}
+.stat-row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.stat-chip{background:var(--blue-soft);border-radius:10px;padding:8px 12px;font-size:.85rem;flex:1 1 100px;text-align:center;transition:background .2s}
+.stat-chip strong{display:block;font-size:1.15rem}
+.water-btns{display:flex;gap:6px;flex-wrap:wrap}
+.water-btns button{width:42px;height:42px;border-radius:50%;font-size:1.1rem;border:2px solid var(--line);background:var(--card);cursor:pointer;transition:background .15s,transform .1s,border-color .15s}
+.water-btns button:active{transform:scale(.9)}
+.water-btns button.filled{background:#3b82f6;border-color:#3b82f6;color:#fff}
+.mood-btns{display:flex;gap:6px;flex-wrap:wrap}
+.mood-btns button{font-size:1.5rem;background:none;border:2px solid transparent;border-radius:12px;padding:2px 6px;cursor:pointer;opacity:.45;transition:opacity .15s,transform .15s}
+.mood-btns button:hover{opacity:.75}
+.mood-btns button.on{opacity:1;border-color:var(--blue);background:var(--blue-soft);transform:scale(1.05)}
+.person-filter{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.person-filter button{border:2px solid var(--line);background:var(--card);border-radius:20px;padding:6px 12px;font:inherit;font-size:.85rem;font-weight:600;cursor:pointer;color:var(--ink);transition:all .15s}
+.person-filter button.on{border-color:var(--blue);background:var(--blue-soft);color:var(--blue)}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--bg);white-space:nowrap;font-weight:600;position:sticky;top:0}
+td input{min-width:64px;padding:5px}
+.chart svg{display:block;background:var(--bg);border-radius:12px;max-width:100%}
+.axis{stroke:var(--line)}
+.ax{fill:var(--muted);font-size:11px}
+.lbl{fill:var(--ink);font-size:10px}
+.note-item{display:flex;gap:8px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line)}
+.note-item:last-child{border-bottom:0}
+details{border:1px dashed var(--line);border-radius:10px;padding:8px 12px;margin-top:10px}
+summary{cursor:pointer;font-weight:600;color:var(--blue)}
+.bar{background:var(--line);border-radius:99px;height:8px;overflow:hidden;min-width:90px}
+.bar > span{display:block;height:100%;background:var(--blue);border-radius:99px;transition:width .4s}
+.bar > span.good{background:linear-gradient(90deg,#10b981,#34d399)}
+.bar > span.mid{background:linear-gradient(90deg,#f59e0b,#fbbf24)}
+.bar > span.low{background:linear-gradient(90deg,#ef4444,#f87171)}
+.toast{position:fixed;bottom:calc(18px + var(--safe-b));left:50%;transform:translateX(-50%) translateY(20px);background:#1e293b;color:#fff;padding:10px 18px;border-radius:10px;font-size:.9rem;opacity:0;transition:all .3s;z-index:30;pointer-events:none;max-width:90vw;text-align:center;box-shadow:0 4px 20px rgba(0,0,0,.25)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.banner{border:1px solid #a7f3d0;border-radius:10px;padding:10px 12px;margin:8px 0;font-size:.9rem;display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--ok)}
+[data-theme="dark"] .banner{border-color:#047857}
+.wa-pill{display:inline-flex;align-items:center;gap:4px;font-size:.75rem;font-weight:700;padding:2px 9px;border-radius:99px;background:var(--wa);color:#fff}
+.al-item{display:flex;gap:10px;align-items:center;padding:9px 6px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.al-item:last-child{border-bottom:0}
+.al-item time{min-width:96px;font-weight:700;color:var(--blue)}
+.al-item .body{flex:1;min-width:160px}
+.al-links{display:flex;gap:6px;flex-wrap:wrap}
+.shop-grid{columns:2;column-gap:16px}
+.shop-grid label{break-inside:avoid;font-weight:500;margin:4px 0;display:flex;gap:8px;align-items:center;cursor:pointer}
+footer{color:var(--muted);font-size:.8rem;padding:10px 0 calc(28px + var(--safe-b));text-align:center}
+.timeline{position:relative;min-height:48px;background:var(--bg);border-radius:10px;margin:10px 0;overflow:hidden;border:1px solid var(--line)}
+.timeline .seg{position:absolute;font-size:.62rem;line-height:1.2;color:var(--ink);display:flex;align-items:center;overflow:hidden;border-radius:4px;padding:0 4px;white-space:nowrap;text-overflow:ellipsis;box-sizing:border-box;border:1px solid transparent;opacity:.92}
+.timeline .seg.w-all{background:#e0e7ff;border-color:#a5b4fc}
+.timeline .seg.w-boy{background:#dcfce7;border-color:#86efac}
+.timeline .seg.w-girl{background:#fce7f3;border-color:#f9a8d4}
+.timeline .seg.w-ana{background:#ede9fe;border-color:#c4b5fd}
+.timeline .seg.w-levan{background:#e0f2fe;border-color:#7dd3fc}
+.timeline .seg.w-adult{background:#fef3c7;border-color:#fcd34d}
+[data-theme="dark"] .timeline .seg.w-all{background:#312e81;border-color:#6366f1;color:#c7d2fe}
+[data-theme="dark"] .timeline .seg.w-boy{background:#14532d;border-color:#22c55e;color:#bbf7d0}
+[data-theme="dark"] .timeline .seg.w-girl{background:#831843;border-color:#ec4899;color:#fbcfe8}
+[data-theme="dark"] .timeline .seg.w-ana{background:#4c1d95;border-color:#8b5cf6;color:#ddd6fe}
+[data-theme="dark"] .timeline .seg.w-levan{background:#0c4a6e;border-color:#0ea5e9;color:#bae6fd}
+[data-theme="dark"] .timeline .seg.w-adult{background:#78350f;border-color:#f59e0b;color:#fde68a}
+.timeline .seg.now{box-shadow:inset 0 0 0 2px var(--blue);font-weight:700;z-index:1}
+.timeline .seg.done{opacity:.45}
+.timeline .seg.past{opacity:.5}
+.timeline .nowline{position:absolute;top:0;bottom:0;width:2px;background:#ef4444;z-index:3;box-shadow:0 0 6px #ef4444;pointer-events:none}
+.timeline .hour-mark{position:absolute;top:0;bottom:0;width:1px;background:var(--line);opacity:.5;pointer-events:none}
+.timeline-hours{display:flex;justify-content:space-between;font-size:.65rem;color:var(--muted);margin-top:2px;padding:0 2px}
+.streak-fire{font-size:1.3rem;vertical-align:middle}
+.search-box{position:relative}
+.search-box input{padding-left:34px}
+.search-box::before{content:"🔍";position:absolute;left:11px;top:50%;transform:translateY(-50%);font-size:1rem;opacity:.6;pointer-events:none}
+.search-results{margin-top:10px;max-height:420px;overflow-y:auto}
+.search-hit{padding:8px 10px;border-bottom:1px solid var(--line);cursor:pointer;border-radius:8px;transition:background .15s}
+.search-hit:hover{background:var(--blue-soft)}
+.search-hit mark{background:var(--amber-soft);color:inherit;padding:0 2px;border-radius:3px}
+.kbd{display:inline-block;padding:1px 5px;background:var(--line);border-radius:4px;font-family:monospace;font-size:.72rem;color:var(--muted)}
+.empty-state{text-align:center;padding:20px 12px;color:var(--muted)}
+.empty-state .emoji{font-size:2rem;display:block;margin-bottom:6px}
+.quick-actions{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+@media(max-width:560px){
+  .item time,.al-item time{min-width:80px;font-size:.85rem}
+  .card{padding:12px}
+  header{padding:calc(12px + var(--safe-t)) 12px 12px}
+  .shop-grid{columns:1}
+  nav button{padding:8px 11px;font-size:.9rem}
+}
+@media print{
+  nav,.btn,.noprint,.toast,details{display:none!important}
+  .panel{display:block!important}
+  .card{break-inside:avoid;box-shadow:none;border:1px solid #ccc}
+  body{background:#fff;color:#000}
+  .item.past,.item.done{opacity:1}
+}
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="between">
+      <div>
+        <h1>ოჯახის რეჟიმი</h1>
+        <p>ანა · ლევანი · ლაზარე · ივლიტა</p>
+        <div class="header-meta">
+          <span id="headerDate"></span>
+          <span id="headerStreak"></span>
+          <span id="headerStatus"></span>
+        </div>
+      </div>
+      <button class="btn sm noprint" id="themeToggle" type="button" aria-label="თემის შეცვლა">🌓</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+<nav class="noprint" id="mainNav" aria-label="სექციები">
+  <button class="on" type="button" data-tab="today" title="დღეს (1)">დღეს</button>
+  <button type="button" data-tab="alerts" title="WhatsApp (2)">WhatsApp<span class="dot" id="alDot"></span></button>
+  <button type="button" data-tab="sleep" title="ძილი (3)">ძილი</button>
+  <button type="button" data-tab="food" title="კვება (4)">კვება</button>
+  <button type="button" data-tab="week" title="კვირა (5)">კვირა</button>
+  <button type="button" data-tab="growth" title="ზრდა (6)">ზრდა</button>
+  <button type="button" data-tab="year" title="წელი (7)">წელი</button>
+  <button type="button" data-tab="search" title="ძებნა (S)">🔍</button>
+  <button type="button" data-tab="settings" title="პარამეტრები (P)">⚙️</button>
+</nav>
+
+<main>
+<!-- ===== დღეს ===== -->
+<section id="today" class="panel on">
+  <div class="card">
+    <div class="between">
+      <div>
+        <h2 id="dayTitle" style="margin:0"></h2>
+        <span id="dayKind" class="small"></span>
+      </div>
+      <div class="row noprint">
+        <button class="btn sm" id="prevDay" type="button" aria-label="წინა დღე">←</button>
+        <button class="btn sm" id="toToday" type="button">დღეს</button>
+        <button class="btn sm" id="nextDay" type="button" aria-label="შემდეგი დღე">→</button>
+        <button class="btn sm" type="button" onclick="window.print()" aria-label="დაბეჭდვა">🖨</button>
+      </div>
+    </div>
+
+    <div class="person-filter noprint" id="personFilter">
+      <button type="button" data-p="all" class="on">ყველა</button>
+      <button type="button" data-p="ana">ანა</button>
+      <button type="button" data-p="levan">ლევანი</button>
+      <button type="button" data-p="boy">ლაზარე</button>
+      <button type="button" data-p="girl">ივლიტა</button>
+    </div>
+
+    <div class="timeline" id="dayTimeline" role="img" aria-label="დღის განრიგის ვიზუალიზაცია"></div>
+    <div class="timeline-hours"><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div>
+
+    <div style="margin-top:10px">
+      <div class="between">
+        <span class="small" id="progressLabel">შესრულება</span>
+        <span class="small" id="progressPct">0%</span>
+      </div>
+      <div class="progress-wrap"><div class="progress-bar" id="progressBar" style="width:0%"></div></div>
+    </div>
+
+    <div class="stat-row">
+      <div class="stat-chip"><strong id="statDone">0</strong>შესრულებული</div>
+      <div class="stat-chip"><strong id="statLeft">0</strong>დარჩენილი</div>
+      <div class="stat-chip"><strong id="statNext">—</strong>შემდეგი</div>
+    </div>
+
+    <div class="quick-actions noprint" id="quickActions"></div>
+
+    <p class="notice">მედიკამენტის დოზა — მხოლოდ ექიმის დანიშნულებით. დოზას თავად არ ცვლით და მკურნალობას უეცრად არ წყვეტთ.</p>
+    <div id="dayList"></div>
+
+    <details class="noprint">
+      <summary>+ მოვლენის დამატება ამ დღეს</summary>
+      <div class="grid" style="margin-top:8px">
+        <div><label for="cStart">დაწყება</label><input type="time" id="cStart"></div>
+        <div><label for="cEnd">დასრულება</label><input type="time" id="cEnd"></div>
+        <div><label for="cWho">ვის</label>
+          <select id="cWho">
+            <option value="all">ოჯახი</option><option value="ana">ანა</option><option value="levan">ლევანი</option>
+            <option value="boy">ლაზარე</option><option value="girl">ივლიტა</option>
+          </select>
+        </div>
+        <div><label for="cTitle">სათაური</label><input id="cTitle" placeholder="მაგ. ექიმთან ვიზიტი"></div>
+        <div><label for="cNote">შენიშვნა</label><input id="cNote" placeholder="არასავალდებულო"></div>
+      </div>
+      <div class="row" style="margin-top:8px"><button class="btn primary" id="cAdd" type="button">დამატება</button></div>
+    </details>
+  </div>
+
+  <div class="card noprint">
+    <div class="grid">
+      <div>
+        <h3 style="margin-top:0">წყალი</h3>
+        <div class="water-btns" id="waterBtns"></div>
+        <p class="small" id="waterLabel" style="margin:6px 0 0"></p>
+      </div>
+      <div>
+        <h3 style="margin-top:0">განწყობა</h3>
+        <div class="mood-btns" id="moodBtns">
+          <button type="button" data-m="1" title="ცუდი" aria-label="ცუდი">😞</button>
+          <button type="button" data-m="2" title="საშუალო" aria-label="საშუალო">😐</button>
+          <button type="button" data-m="3" title="კარგი" aria-label="კარგი">🙂</button>
+          <button type="button" data-m="4" title="ძალიან კარგი" aria-label="ძალიან კარგი">😄</button>
+          <button type="button" data-m="5" title="შესანიშნავი" aria-label="შესანიშნავი">🤩</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>დღიური ჩანაწერები</h2>
+    <div class="row noprint">
+      <input id="noteText" placeholder="მაგ. ძილი გაგრძელდა, მადა კარგი იყო..." style="flex:1 1 200px">
+      <button class="btn primary" id="addNote" type="button">დამატება</button>
+    </div>
+    <div id="notes" style="margin-top:8px"></div>
+  </div>
+</section>
+
+<!-- ===== WhatsApp ცენტრი ===== -->
+<section id="alerts" class="panel">
+  <div class="card">
+    <div class="between">
+      <h2 style="margin:0">WhatsApp შეხსენებები</h2>
+      <span class="wa-pill">💬 WhatsApp</span>
+    </div>
+    <p class="small">ყველა გაგზავნა ხდება თქვენი დადასტურებით — ღილაკზე დაჭერით WhatsApp იხსნება წინასწარ შევსებული ტექსტით. ტელეფონის ნომრები შეგიძლიათ შეიყვანოთ პარამეტრებში.</p>
+    <div class="grid" style="margin-top:10px">
+      <div><label for="alFrom">დროიდან</label><input type="time" id="alFrom" value="08:00"></div>
+      <div><label for="alTo">დრომდე</label><input type="time" id="alTo" value="22:00"></div>
+      <div><label for="alRecip">ვისთვის</label>
+        <select id="alRecip">
+          <option value="both">ანა + ლევანი</option>
+          <option value="ana">მხოლოდ ანა</option>
+          <option value="levan">მხოლოდ ლევანი</option>
+        </select>
+      </div>
+    </div>
+    <div class="row noprint" style="margin-top:10px">
+      <button class="btn wa" id="alDaySum" type="button">📋 დღის შეჯამება</button>
+      <button class="btn" id="alNext" type="button">⏭ შემდეგი დავალება</button>
+      <button class="btn amber" id="alSendAll" type="button">📤 ყველა დავალება</button>
+    </div>
+    <div id="alOut" class="row noprint" style="margin-top:10px"></div>
+  </div>
+
+  <div class="card">
+    <div class="between">
+      <h2 style="margin:0">დავალებები არჩეულ დროში</h2>
+      <span class="small" id="alDateLabel"></span>
+    </div>
+    <div id="alList" style="margin-top:6px"></div>
+  </div>
+
+  <div class="card">
+    <div class="between">
+      <h2 style="margin:0">გაგზავნის ისტორია</h2>
+      <button class="btn sm danger noprint" id="alClearLog" type="button">გასუფთავება</button>
+    </div>
+    <div id="alLog" style="margin-top:6px"></div>
+  </div>
+</section>
+
+<!-- ===== ძილი ===== -->
+<section id="sleep" class="panel">
+  <div class="card">
+    <h2>ძილის რეგისტრაცია</h2>
+    <p class="small">დრო წინასწარ ივსება განრიგის მიხედვით.</p>
+    <div class="grid" style="margin-top:8px">
+      <div><label for="slDate">ღამე (დაძინების თარიღი)</label><input type="date" id="slDate"></div>
+      <div><label for="slChild">ვისი</label>
+        <select id="slChild"><option value="girl">ივლიტა</option><option value="boy">ლაზარე</option></select>
+      </div>
+      <div><label for="slBed">დაძინება</label><input type="time" id="slBed"></div>
+      <div><label for="slWake">გაღვიძება (მეორე დილით)</label><input type="time" id="slWake"></div>
+    </div>
+    <div class="row noprint" style="margin-top:10px"><button class="btn primary" id="slSave" type="button">შენახვა</button></div>
+  </div>
+  <div class="card">
+    <h2>ბოლო 7 ღამის საშუალო</h2>
+    <div class="grid" id="sleepStats"></div>
+  </div>
+  <div class="card">
+    <h2>ისტორია</h2>
+    <div class="tablewrap"><table>
+      <thead><tr><th>ღამე</th><th>ვისი</th><th>დაძინება</th><th>გაღვიძება</th><th>ხანგრძლივობა</th><th class="noprint"></th></tr></thead>
+      <tbody id="sleepRows"></tbody>
+    </table></div>
+  </div>
+</section>
+
+<!-- ===== კვება ===== -->
+<section id="food" class="panel">
+  <div class="card">
+    <h2>ოჯახის კვების პრინციპები</h2>
+    <div class="grid">
+      <div class="metric"><strong>ცილა</strong>კვერცხი, თევზი, ქათამი, ხორცი, ლობიო, ოსპი</div>
+      <div class="metric"><strong>კალციუმი</strong>რძე, მაწონი, იოგურტი, ყველი</div>
+      <div class="metric"><strong>რკინა და თუთია</strong>ხორცი, თევზი, კვერცხი, პარკოსნები</div>
+      <div class="metric"><strong>ვიტამინი D</strong>დანამატი პედიატრთან შეათანხმეთ</div>
+    </div>
+    <p class="notice"><b>ულუფები:</b> შესთავაზეთ ასაკისა და მადის შესაბამისი რაოდენობა და არ დააძალოთ. პატარა ბავშვს თხილი და მთლიანი ყურძენი მხოლოდ დაჭრილი და მეთვალყურეობით მიეცით. თაფლი 1 წლის შემდეგ დასაშვებია, მაგრამ შაქრიანი საკვები შეზღუდეთ.</p>
+    <p class="small">შეკრულობის შემთხვევაში უპირატესობა მიანიჭეთ წყალს, შვრიას, მსხალს, ქლიავს, კივის, ბოსტნეულსა და პარკოსნებს.</p>
+  </div>
+
+  <div class="card">
+    <h2>7-დღიანი საოჯახო მენიუ</h2>
+    <div class="tablewrap"><table>
+      <thead><tr><th>დღე</th><th>საუზმე</th><th>სადილი</th><th>ვახშამი</th><th>წახემსება</th></tr></thead>
+      <tbody>
+        <tr><td>ორშაბათი</td><td>შვრიის ფაფა რძით, ბანანი, მოხარშული კვერცხი</td><td>ქათმის სუპი, წიწიბურა, ბოსტნეული</td><td>ღუმელში გამომცხვარი თევზი, კარტოფილი, სალათი</td><td>მაწონი და მსხალი</td></tr>
+        <tr><td>სამშაბათი</td><td>ომლეტი, მთლიანმარცვლოვანი პური, პომიდორი</td><td>ლობიო, პური, კიტრი</td><td>ქათმის ან ინდაურის ხორცი, ბრინჯი, ბოსტნეული</td><td>იოგურტი და ხილი</td></tr>
+        <tr><td>ოთხშაბათი</td><td>წიწიბურას ფაფა, ყველი, ხილი</td><td>საქონლის ხორცის ჩაშუშული, კარტოფილი, ბოსტნეული</td><td>ბოსტნეულის ომლეტი, პური, მაწონი</td><td>ქლიავი/კივი და იოგურტი</td></tr>
+        <tr><td>ხუთშაბათი</td><td>ხაჭო ან უშაქრო იოგურტი, შვრია, კენკრა</td><td>თევზის ან ქათმის კატლეტი, წიწიბურა, სალათი</td><td>ოსპის სუპი, პური, ბოსტნეული</td><td>ვაშლი და ყველი</td></tr>
+        <tr><td>პარასკევი</td><td>კვერცხი, ყველი, პური, ხილი</td><td>ქათმის ხორცი, მაკარონი/ბრინჯი, ბოსტნეული</td><td>ლობიო ან ბოსტნეულის კერძი, მაწონი</td><td>მსხალი და იოგურტი</td></tr>
+        <tr><td>შაბათი</td><td>შვრიის ან სიმინდის ფაფა, რძე, კვერცხი</td><td>საქონლის ან ქათმის სუპი, პური, სალათი</td><td>ღუმელში ქათამი ან თევზი, ბოსტნეული</td><td>ხილი და ხაჭო</td></tr>
+        <tr><td>კვირა</td><td>ხაჭაპურის მცირე ულუფა, კვერცხი, ბოსტნეული</td><td>ოჯახური ხორციანი კერძი, წიწიბურა/კარტოფილი, სალათი</td><td>ბოსტნეულის სუპი, ყველიანი სენდვიჩი</td><td>მაწონი, კივი ან ქლიავი</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="card">
+    <div class="between">
+      <h2 style="margin:0">სავაჭრო სია</h2>
+      <div class="row noprint">
+        <a class="btn wa sm" id="shopWa" target="_blank" rel="noopener" href="#">💬 WhatsApp-ში</a>
+        <button class="btn sm" id="shopClear" type="button">გასუფთავება</button>
+      </div>
+    </div>
+    <div class="shop-grid" id="shopBox" style="margin-top:10px"></div>
+  </div>
+</section>
+
+<!-- ===== კვირა ===== -->
+<section id="week" class="panel">
+  <div class="card">
+    <h2>კვირის სტატისტიკა</h2>
+    <div class="grid" id="weekStats"></div>
+  </div>
+  <div class="card">
+    <h2>ამ კვირის შესრულება</h2>
+    <div id="weekBars"></div>
+  </div>
+  <div class="card">
+    <h2>ფიქსირებული ვალდებულებები</h2>
+    <div class="tablewrap"><table>
+      <thead><tr><th>დღე</th><th>ლაზარე</th><th>ივლიტა</th><th>მშობლები</th></tr></thead>
+      <tbody id="weekRows"></tbody>
+    </table></div>
+  </div>
+  <div class="card">
+    <h2>კვირის შეჯამება</h2>
+    <div id="weekChecks">
+      <label class="row"><input type="checkbox" data-wk="sleep"> ძილის დრო სტაბილური იყო</label>
+      <label class="row"><input type="checkbox" data-wk="move"> ყოველდღე ჰქონდათ მოძრაობა</label>
+      <label class="row"><input type="checkbox" data-wk="food"> კვება მრავალფეროვანი იყო</label>
+      <label class="row"><input type="checkbox" data-wk="water"> წყალი რეგულარულად შევთავაზეთ</label>
+      <label class="row"><input type="checkbox" data-wk="symptom"> ახალი საყურადღებო სიმპტომი არ გამოვლენილა</label>
+      <label class="row"><input type="checkbox" data-wk="school"> ლაზარეს სკოლის და გაკვეთილების გრაფიკი შესრულდა</label>
+      <label class="row"><input type="checkbox" data-wk="rest"> მშობლებს ჰქონდათ დასვენების დრო</label>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ზრდა ===== -->
+<section id="growth" class="panel">
+  <div class="card">
+    <div class="between">
+      <h2 style="margin:0">ზრდის ჟურნალი</h2>
+      <div class="row noprint">
+        <select id="gChild" style="width:auto">
+          <option value="girl">ივლიტა</option>
+          <option value="boy">ლაზარე</option>
+        </select>
+        <button class="btn sm" id="gCsv" type="button">CSV</button>
+      </div>
+    </div>
+    <div class="grid" style="margin-top:12px">
+      <div><label for="gDate">თარიღი</label><input type="date" id="gDate"></div>
+      <div><label for="gH">სიმაღლე (სმ)</label><input type="number" id="gH" step="0.1" min="40" max="200" placeholder="მაგ. 89.5" inputmode="decimal"></div>
+      <div><label for="gW">წონა (კგ)</label><input type="number" id="gW" step="0.1" min="2" max="120" placeholder="მაგ. 13.2" inputmode="decimal"></div>
+    </div>
+    <div class="row noprint" style="margin-top:10px"><button class="btn primary" id="gAdd" type="button">გაზომვის დამატება</button></div>
+    <div id="gStats" class="grid" style="margin-top:14px"></div>
+    <div class="chart" id="gChart" style="margin-top:14px"></div>
+    <div class="tablewrap" style="margin-top:12px"><table>
+      <thead><tr><th>თარიღი</th><th>ასაკი</th><th>სიმაღლე</th><th>წონა</th><th class="noprint"></th></tr></thead>
+      <tbody id="gRows"></tbody>
+    </table></div>
+    <p class="notice">პერცენტილი ამ აპში არ გამოითვლება — გამოიყენეთ WHO-ს ასაკისა და სქესის შესაბამისი მრუდი. ტემპი მიახლოებითია და ერთი თვის სხვაობა დიაგნოზად არ გამოდგება.</p>
+  </div>
+</section>
+
+<!-- ===== წელი ===== -->
+<section id="year" class="panel">
+  <div class="card">
+    <div class="between">
+      <h2 style="margin:0">წლიური მონაცემები</h2>
+      <select id="yYear" style="width:auto">
+        <option value="2025">2025</option>
+        <option value="2026" selected>2026</option>
+        <option value="2027">2027</option>
+        <option value="2028">2028</option>
+      </select>
+    </div>
+    <p class="small">თვის მონაცემი ჩაიწერება ზრდის ჟურნალში (თვის 15-ე რიცხვით). ასაკი ავტომატურად ითვლება.</p>
+    <div class="tablewrap"><table>
+      <thead>
+        <tr><th rowspan="2">თვე</th><th colspan="3">ივლიტა</th><th colspan="3">ლაზარე</th></tr>
+        <tr><th>ასაკი</th><th>სმ</th><th>კგ</th><th>ასაკი</th><th>სმ</th><th>კგ</th></tr>
+      </thead>
+      <tbody id="yRows"></tbody>
+    </table></div>
+  </div>
+</section>
+
+<!-- ===== ძებნა ===== -->
+<section id="search" class="panel">
+  <div class="card">
+    <h2>🔍 გლობალური ძებნა</h2>
+    <p class="small">მოძებნე დავალებები, ჩანაწერები, საკვები, ზრდის ჩანაწერები და ძილი.</p>
+    <div class="search-box">
+      <input id="searchInput" placeholder="მაგ. ძილი, ვახშამი, ექიმი..." autocomplete="off">
+    </div>
+    <div class="search-results" id="searchResults" style="margin-top:12px"></div>
+  </div>
+</section>
+
+<!-- ===== პარამეტრები ===== -->
+<section id="settings" class="panel">
+  <div class="card">
+    <h2>შეხსენებები</h2>
+    <div class="banner noprint">
+      <span id="notifStatus"></span>
+      <button class="btn sm primary" id="notifToggle" type="button">ჩართვა</button>
+    </div>
+    <div class="grid" style="margin-top:8px">
+      <div>
+        <label for="leadSel">შეხსენება დაწყებამდე</label>
+        <select id="leadSel">
+          <option value="0">დაწყების მომენტში</option><option value="5">5 წუთით ადრე</option>
+          <option value="10">10 წუთით ადრე</option><option value="15">15 წუთით ადრე</option>
+          <option value="30">30 წუთით ადრე</option>
+        </select>
+      </div>
+      <div>
+        <label for="soundSel">ხმა</label>
+        <select id="soundSel"><option value="on">ჩართულია</option><option value="off">გამორთულია</option></select>
+      </div>
+    </div>
+    <div class="row noprint" style="margin-top:10px">
+      <button class="btn" id="testNotif" type="button">ტესტური შეხსენება</button>
+      <button class="btn" id="testSound" type="button">ხმის ტესტი</button>
+    </div>
+    <p class="small">შეხსენებები მუშაობს, სანამ აპლიკაცია ბრაუზერში ღიაა.</p>
+  </div>
+
+  <div class="card">
+    <h2>WhatsApp ნომრები</h2>
+    <div class="grid">
+      <div><label for="phAna">ანას ნომერი</label><input id="phAna" placeholder="მაგ. 995 555 123456" inputmode="tel"></div>
+      <div><label for="phLevan">ლევანის ნომერი</label><input id="phLevan" placeholder="მაგ. 995 555 654321" inputmode="tel"></div>
+    </div>
+    <p class="small">ნომერი ქვეყნის კოდით, ნიშნების გარეშე. ცარიელის შემთხვევაში WhatsApp კონტაქტს თავად აირჩევთ.</p>
+  </div>
+
+  <div class="card">
+    <h2>სამიზნე სიმაღლე (სმ)</h2>
+    <div class="grid">
+      <div><label for="tGirl">ივლიტა</label><input type="number" id="tGirl" step="1" min="100" max="200"></div>
+      <div><label for="tBoy">ლაზარე</label><input type="number" id="tBoy" step="1" min="100" max="220"></div>
+    </div>
+    <p class="small">ოჯახის სურვილია და არა სამედიცინო პროგნოზი.</p>
+  </div>
+
+  <div class="card">
+    <h2>ოჯახის წევრები</h2>
+    <div class="grid">
+      <div class="metric"><strong>ანა</strong>დედა</div>
+      <div class="metric"><strong>ლევანი</strong>მამა</div>
+      <div class="metric"><strong>ლაზარე</strong>დაბ. 15 აპრ 2020<br><span id="ageBoy" class="small"></span></div>
+      <div class="metric"><strong>ივლიტა</strong>დაბ. 22 ოქტ 2023<br><span id="ageGirl" class="small"></span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>📱 აპლიკაციად დაყენება (PWA)</h2>
+    <p class="small" id="pwaStatus">აპლიკაცია შეიძლება დაემატოს მთავარ ეკრანს და გაიხსნას როგორც ცალკე პროგრამა.</p>
+    <div class="row noprint" style="margin-top:8px">
+      <button class="btn primary" id="pwaInstall" type="button" style="display:none">⬇️ დაინსტალირება</button>
+    </div>
+    <details style="margin-top:10px">
+      <summary>როგორ დავაყენო ტელეფონზე?</summary>
+      <div class="small" style="margin-top:8px;line-height:1.7">
+        <b>Android (Chrome):</b><br>
+        1. გახსენი ეს გვერდი Chrome-ში<br>
+        2. მენიუ ⋮ → <b>„დაინსტალირება“ / „Add to Home screen“</b><br>
+        3. ან დააჭირე ზემოთ ღილაკს, თუ გამოჩნდება<br><br>
+        <b>iPhone (Safari):</b><br>
+        1. გახსენი Safari-ში (არა Chrome)<br>
+        2. ქვემოთ ღილაკი <b>გაზიარება ⬆️</b><br>
+        3. <b>„მთავარ ეკრანზე დამატება“ / Add to Home Screen</b><br>
+        4. დაადასტურე სახელი და დაამატე<br><br>
+        4. პირველად გახსენით აპი ინტერნეტით, შემდეგ შეგიძლიათ ოფლაინაც გამოიყენოთ.<br><br>
+        <b>შენიშვნა:</b> დაინსტალირება და ოფლაინ რეჟიმი მუშაობს მხოლოდ <b>https://</b> ბმულიდან. ლოკალური .html ფაილი (file://) ამისთვის საკმარისი არ არის.
+      </div>
+    </details>
+  </div>
+
+  <div class="card">
+    <h2>მონაცემები და კოდი</h2>
+    <p class="small">ყველა ჩანაწერი ინახება ამ მოწყობილობის ბრაუზერში. რეგულარულად გააკეთეთ სარეზერვო ასლი.</p>
+    <div class="row noprint">
+      <button class="btn primary" id="exportData" type="button">⬇️ მონაცემების ექსპორტი (JSON)</button>
+      <button class="btn" id="importBtn" type="button">⬆️ იმპორტი</button>
+      <input type="file" id="importFile" accept=".json,application/json" style="display:none">
+    </div>
+    <div class="row noprint" style="margin-top:10px">
+      <button class="btn" id="downloadCode" type="button">💾 აპლიკაციის კოდის ჩამოწერა (.html)</button>
+      <button class="btn" id="copyCode" type="button">📋 კოდის დაკოპირება</button>
+    </div>
+    <div class="row noprint" style="margin-top:12px">
+      <button class="btn danger" id="clearAll" type="button">ყველა მონაცემის წაშლა</button>
+    </div>
+    <details style="margin-top:10px">
+      <summary>⌨️ კლავიატურის მალსახმობები</summary>
+      <div class="small" style="margin-top:6px;line-height:1.8">
+        <span class="kbd">1</span>–<span class="kbd">7</span> — ჩანართები ·
+        <span class="kbd">S</span> — ძებნა ·
+        <span class="kbd">P</span> — პარამეტრები ·
+        <span class="kbd">T</span> — დღეს ·
+        <span class="kbd">←</span>/<span class="kbd">→</span> — დღეების ნავიგაცია
+      </div>
+    </details>
+  </div>
+</section>
+</main>
+
+<footer>ოჯახის რეჟიმი · მონაცემები მხოლოდ ამ ბრაუზერში · არ ცვლის ექიმის კონსულტაციას</footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const INITIAL_HTML='<!doctype html>\n'+document.documentElement.outerHTML;
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const KEY='familyRoutine_v9';
+const LEGACY=['familyRoutine_v8','familyRoutine_v7','familyRoutine_v6','familyRoutine_v5','familyRoutine_v4','familyRoutine_v3'];
+const CH={girl:{name:'ივლიტა',birth:'2023-10-22'},boy:{name:'ლაზარე',birth:'2020-04-15'}};
+const WHO={all:'ოჯახი',boy:'ლაზარე',girl:'ივლიტა',ana:'ანა',levan:'ლევანი',adult:'მშობლები'};
+const RECIP={ana:'ანა',levan:'ლევანი'};
+const DAYS=['კვირა','ორშაბათი','სამშაბათი','ოთხშაბათი','ხუთშაბათი','პარასკევი','შაბათი'];
+const MONTHS=['იანვარი','თებერვალი','მარტი','აპრილი','მაისი','ივნისი','ივლისი','აგვისტო','სექტემბერი','ოქტომბერი','ნოემბერი','დეკემბერი'];
+const SHOP=['რძე/მაწონი/იოგურტი','კვერცხი','ყველი/ხაჭო','ქათამი','თევზი','საქონლის ხორცი','ლობიო/ოსპი','წიწიბურა/ბრინჯი','მთლიანმარცვლოვანი პური','კარტოფილი','ბანანი/ვაშლი/მსხალი','კენკრა/ქლიავი/კივი','პომიდორი/კიტრი','ბოსტნეული (სხვადასხვა)','შვრია'];
+const SEED={
+  girl:[{d:'2023-10-22',w:3.6},{d:'2023-11-03',h:54,w:3.85},{d:'2023-12-18',h:59,w:5.2},{d:'2024-10-25',h:71.5,w:8.7},{d:'2026-02-01',h:81,approx:true},{d:'2026-12-15',h:89,w:13}],
+  boy:[{d:'2025-03-02',h:107},{d:'2026-12-15',h:121,w:21}]
+};
+
+const WD=[
+  ['07:59','','boy','ლაზარეს გაღვიძება','სკოლისთვის მომზადება'],
+  ['08:00','','ana','ლაზარეს დახმარება','ტანსაცმელი, ჩანთა, საუზმე'],
+  ['08:30','','boy','ლაზარე — სკოლაში წასვლა','სკოლა 08:30–13:10'],
+  ['09:00','','all','ოჯახის გაღვიძება','ფარდების გადაწევა, დღის სინათლე, წყალი'],
+  ['09:15','','girl','ივლიტას ტუალეტის რუტინა','მშვიდად, ძალდატანების გარეშე'],
+  ['09:30','','all','საოჯახო საუზმე','ცილა, მარცვლეული, ხილი'],
+  ['09:50','','adult','მშობლების ყავა — პირველი','ბავშვებს ყავა არ ეძლევათ'],
+  ['10:00','11:30','all','თამაში და მოძრაობა','ეზო, სეირნობა'],
+  ['10:00','11:30','ana','ოჯახის საქმეები','რეცხვა / სამზარეულო'],
+  ['11:30','','all','წახემსება','ხილი, მაწონი ან იოგურტი'],
+  ['12:00','13:00','all','გარეთ ყოფნა','სეირნობა, აქტიური მოძრაობა'],
+  ['12:00','13:00','levan','ოჯახის საქმეები','შესყიდვები ან სახლის საქმეები'],
+  ['13:10','','boy','ლაზარე — სკოლიდან დაბრუნება',''],
+  ['13:30','','all','სადილი','ცილოვანი, ბოსტნეული, მარცვლეული'],
+  ['14:30','16:30','girl','ივლიტას დღის ძილი','დაახლოებით 2 საათი'],
+  ['14:30','16:30','adult','სქროლის დრო','2 საათი თავისუფალი დრო'],
+  ['14:30','16:00','boy','დასვენება / სახლის დავალება','მშვიდი აქტივობა'],
+  ['16:00','17:00','all','წახემსება და მშობლების ყავა — მეორე','ბავშვებს წყალი და წახემსება'],
+  ['16:30','18:00','all','აქტიური თამაში','ბურთი, სირბილი, ცეკვა'],
+  ['16:30','18:00','ana','ოჯახის საქმეები','ვახშმის მომზადება'],
+  ['18:30','19:00','all','ვახშამი','სრულფასოვანი, ზომიერი ულუფა'],
+  ['19:00','20:00','all','მშვიდი საოჯახო დრო','წიგნი, ხატვა, კონსტრუქტორი'],
+  ['19:00','20:00','levan','ოჯახის საქმეები','ჭურჭელი / დალაგება'],
+  ['20:00','','girl','მსუბუქი წახემსება (სურვილისამებრ)',''],
+  ['20:30','21:00','all','ძილისთვის მომზადება','ეკრანები გამორთული, დაბანა, ზღაპარი'],
+  ['21:00','21:30','all','ღამის ძილი','დაძინების ფანჯარა'],
+  ['21:30','','adult','დასვენება','დღის შეჯამება, მომდევნო დღის მომზადება']
+];
+const SA=[
+  ['08:59','','boy','ლაზარეს გაღვიძება',''],
+  ['10:00','','all','ოჯახის გაღვიძება','ფარდების გადაწევა, დღის სინათლე, წყალი'],
+  ['10:15','','girl','ივლიტას ტუალეტის რუტინა',''],
+  ['10:30','','all','საოჯახო საუზმე','ცილა, მარცვლეული, ხილი'],
+  ['10:50','','adult','მშობლების ყავა — პირველი',''],
+  ['11:00','11:45','all','თამაში და მოძრაობა',''],
+  ['11:00','11:45','ana','ოჯახის საქმეები','დალაგება / რეცხვა'],
+  ['12:00','12:45','boy','რუსული ენის გაკვეთილი','45 წუთი'],
+  ['13:00','13:30','all','გარეთ ყოფნა',''],
+  ['13:30','','all','სადილი','ცილოვანი, ბოსტნეული, მარცვლეული'],
+  ['14:30','16:30','girl','ივლიტას დღის ძილი','დაახლოებით 2 საათი'],
+  ['14:30','16:30','adult','სქროლის დრო','2 საათი თავისუფალი დრო'],
+  ['14:30','16:00','boy','დასვენება / თავისუფალი თამაში',''],
+  ['16:00','17:00','all','წახემსება და მშობლების ყავა — მეორე',''],
+  ['16:30','18:00','all','აქტიური თამაში',''],
+  ['18:30','19:00','all','ვახშამი',''],
+  ['19:00','20:00','all','მშვიდი საოჯახო დრო',''],
+  ['20:00','','girl','მსუბუქი წახემსება (სურვილისამებრ)',''],
+  ['21:30','22:00','all','ძილისთვის მომზადება',''],
+  ['22:00','22:30','all','ღამის ძილი','დაძინების ფანჯარა'],
+  ['22:30','','adult','დასვენება','']
+];
+const SU=[
+  ...SA.filter(x=>!['18:30','19:00','20:00'].includes(x[0])),
+  ['18:00','19:30','boy','მენტალური არითმეტიკა','1 სთ 30 წთ'],
+  ['19:45','','all','ვახშამი','სრულფასოვანი, ზომიერი ულუფა'],
+  ['20:15','21:30','all','მშვიდი საოჯახო დრო','']
+].sort((a,b)=>a[0].localeCompare(b[0]));
+
+function load(){
+  let d=null;
+  for(const k of [KEY,...LEGACY]){
+    try{const v=JSON.parse(localStorage.getItem(k)); if(v){d=v; break}}catch(e){}
+  }
+  d=d||{};
+  return{
+    growth:d.growth||{girl:SEED.girl.map(x=>({...x})),boy:SEED.boy.map(x=>({...x}))},
+    checks:d.checks||{},
+    extra:d.extra||{},
+    daily:d.daily||{},
+    notes:d.notes||[],
+    sleep:d.sleep||[],
+    shop:d.shop||{},
+    weekChecks:d.weekChecks||{},
+    log:d.log||[],
+    phones:d.phones||{ana:'',levan:''},
+    target:d.target||{girl:175,boy:180},
+    theme:d.theme||'auto',
+    notifEnabled:!!d.notifEnabled,
+    lead:d.lead??5,
+    sound:d.sound??true,
+    alerted:d.alerted||{},
+    streak:d.streak||{current:0,lastDate:''},
+    personFilter:d.personFilter||'all'
+  };
+}
+let S=load();
+function save(){
+  try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('შენახვა ვერ მოხერხდა — გაათავისუფლეთ სივრცე')}
+}
+
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const parse=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const toM=s=>{const[h,m]=s.split(':').map(Number);return h*60+m};
+const fmtDur=min=>`${Math.floor(min/60)} სთ ${pad(min%60)} წთ`;
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const isWeekend=d=>d.getDay()===0||d.getDay()===6;
+const kindOf=d=>d.getDay()===0?SU:d.getDay()===6?SA:WD;
+function ageMonths(dateStr,k){
+  const d=parse(dateStr),b=parse(CH[k].birth);
+  let m=(d.getFullYear()-b.getFullYear())*12+d.getMonth()-b.getMonth();
+  if(d.getDate()<b.getDate())m--;
+  return m;
+}
+function ageLabel(m){return m<0?'—':`${Math.floor(m/12)} წ. ${m%12} თვე`}
+function matchesPerson(who,filter){
+  if(filter==='all'||who==='all') return true;
+  if(who==='adult') return filter==='ana'||filter==='levan';
+  return who===filter;
+}
+function itemsFor(ds){
+  const base=kindOf(parse(ds)).map(x=>({s:x[0],e:x[1]||'',w:x[2],t:x[3],n:x[4]||'',id:x[0]+'|'+x[3],custom:false}));
+  const extra=(S.extra[ds]||[]).map(x=>({...x,custom:true}));
+  return [...base,...extra].sort((a,b)=>a.s.localeCompare(b.s)||(a.custom-b.custom));
+}
+function toast(msg){
+  const t=$('#toast'); if(!t) return;
+  t.textContent=msg; t.classList.add('show');
+  clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove('show'),2800);
+}
+
+/* ---------- თემა ---------- */
+function resolveTheme(){
+  if(S.theme==='auto') return window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+  return S.theme;
+}
+function applyTheme(){
+  const t=resolveTheme();
+  document.documentElement.setAttribute('data-theme',t);
+  const btn=$('#themeToggle');
+  if(btn){
+    btn.textContent={auto:'🌓',light:'🌙',dark:'☀️'}[S.theme];
+    btn.title={auto:'ავტო',light:'ღია',dark:'ბნელი'}[S.theme];
+  }
+  const tc=$('#themeColor');
+  if(tc) tc.setAttribute('content',t==='dark'?'#0f172a':'#1e3a5f');
+}
+$('#themeToggle').onclick=()=>{
+  const order=['auto','light','dark'];
+  S.theme=order[(order.indexOf(S.theme)+1)%order.length];
+  save(); applyTheme();
+  toast({auto:'თემა: ავტო',light:'თემა: ღია',dark:'თემა: ბნელი'}[S.theme]);
+};
+if(window.matchMedia){
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(S.theme==='auto') applyTheme()});
+}
+
+/* ---------- ხმა და შეტყობინებები ---------- */
+function playAlarm(){
+  if(!S.sound) return;
+  try{
+    const ctx=new (window.AudioContext||window.webkitAudioContext)();
+    [[880,0],[1175,220],[880,440]].forEach(([f,delay])=>{
+      const o=ctx.createOscillator(), g=ctx.createGain();
+      o.connect(g); g.connect(ctx.destination);
+      o.type='sine'; o.frequency.value=f;
+      const t0=ctx.currentTime+delay/1000;
+      g.gain.setValueAtTime(0.15,t0);
+      g.gain.exponentialRampToValueAtTime(0.01,t0+0.4);
+      o.start(t0); o.stop(t0+0.4);
+    });
+  }catch(e){}
+}
+const notifSupported=()=>'Notification' in window;
+function updateNotifUI(){
+  const perm=notifSupported()?Notification.permission:'unsupported';
+  const on=S.notifEnabled&&perm==='granted';
+  let text;
+  if(perm==='unsupported') text='ბრაუზერი შეტყობინებებს არ უჭერს მხარს (ხმოვანი შეხსენება მაინც მუშაობს)';
+  else if(perm==='denied') text='შეტყობინებები დაბლოკილია ბრაუზერში';
+  else text=on?'🔔 შეტყობინებები ჩართულია':'შეტყობინებები გამორთულია';
+  const st=$('#notifStatus'); if(st) st.textContent=text;
+  const btn=$('#notifToggle');
+  if(btn){
+    btn.textContent=on?'გამორთვა':'ჩართვა';
+    btn.className='btn sm '+(on?'':'primary');
+  }
+}
+async function toggleNotifs(){
+  if(!notifSupported()){toast('ბრაუზერი შეტყობინებებს არ უჭერს მხარს');updateNotifUI();return}
+  if(S.notifEnabled&&Notification.permission==='granted'){
+    S.notifEnabled=false; save(); toast('შეტყობინებები გამორთულია'); updateNotifUI(); return;
+  }
+  let perm=Notification.permission;
+  if(perm==='default') perm=await Notification.requestPermission();
+  S.notifEnabled=perm==='granted'; save();
+  toast(S.notifEnabled?'შეტყობინებები ჩართულია':'ნებართვა არ მიიღეს');
+  updateNotifUI();
+}
+$('#notifToggle').onclick=toggleNotifs;
+function sendReminder(title,body,tag){
+  toast(`${title} — ${body}`);
+  playAlarm();
+  if(S.notifEnabled&&notifSupported()&&Notification.permission==='granted'){
+    try{
+      const n=new Notification(title,{body,tag,icon:'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y="80" font-size="80">⏰</text></svg>'});
+      n.onclick=()=>{window.focus();n.close()};
+      setTimeout(()=>n.close(),15000);
+    }catch(e){}
+  }
+}
+function checkReminders(){
+  const now=new Date(), date=iso(now), nowM=now.getHours()*60+now.getMinutes();
+  const done=S.checks[date]||{};
+  let changed=false;
+  itemsFor(date).forEach(x=>{
+    if(done[x.id]) return;
+    const diff=toM(x.s)-nowM;
+    if(diff<0||diff>S.lead) return;
+    const key=date+'|'+x.id;
+    if(S.alerted[key]) return;
+    S.alerted[key]=1; changed=true;
+    sendReminder(`⏰ ${x.s} · ${x.t}`,`${WHO[x.w]}${diff>0?` — ${diff} წუთში`:' — ახლა'}`,key);
+  });
+  Object.keys(S.alerted).forEach(k=>{if(!k.startsWith(date)){delete S.alerted[k];changed=true}});
+  if(changed) save();
+  if(viewDate===date) renderToday();
+  updateStreak();
+}
+
+/* ---------- Streak ---------- */
+function updateStreak(){
+  const today=iso(new Date());
+  const items=itemsFor(today), done=S.checks[today]||{};
+  const pct=items.length?items.filter(x=>done[x.id]).length/items.length:0;
+  if(pct>=0.8&&S.streak.lastDate!==today){
+    const yesterday=iso(addDays(new Date(),-1));
+    S.streak.current=S.streak.lastDate===yesterday?(S.streak.current||0)+1:1;
+    S.streak.lastDate=today;
+    save();
+    if(S.streak.current>=3) toast(`🔥 ${S.streak.current} დღიანი სტრიქი!`);
+  }
+  renderHeaderMeta();
+}
+function renderHeaderMeta(){
+  const now=new Date();
+  const hd=$('#headerDate'); if(hd) hd.textContent=`📅 ${DAYS[now.getDay()]}, ${now.getDate()} ${MONTHS[now.getMonth()]}`;
+  const cur=S.streak?.current||0;
+  const hs=$('#headerStreak'); if(hs) hs.innerHTML=cur>0?`<span class="streak-fire">🔥</span> ${cur} დღე სტრიქი`:'';
+  const hst=$('#headerStatus'); if(hst) hst.textContent=navigator.onLine?'':'📴 ოფლაინ';
+}
+
+/* ---------- WhatsApp ---------- */
+const recipients=()=>$('#alRecip').value==='both'?['ana','levan']:[$('#alRecip').value];
+function waUrl(to,text){
+  const p=(S.phones[to]||'').replace(/\D/g,'');
+  return p?`https://wa.me/${p}?text=${encodeURIComponent(text)}`:`https://wa.me/?text=${encodeURIComponent(text)}`;
+}
+const itemText=(x,ds)=>`⏰ ${x.s}${x.e?'–'+x.e:''} · ${x.t}\n👤 ${WHO[x.w]}${x.n?'\n📝 '+x.n:''}\n📅 ${DAYS[parse(ds).getDay()]}, ${ds}`;
+function summaryText(ds,fromT,toT){
+  const done=S.checks[ds]||{};
+  const lines=itemsFor(ds).filter(x=>toM(x.s)>=toM(fromT)&&toM(x.s)<=toM(toT))
+    .map(x=>`${done[x.id]?'✅':'⬜'} ${x.s}${x.e?'–'+x.e:''} ${x.t} (${WHO[x.w]})`);
+  return `📅 ${DAYS[parse(ds).getDay()]}, ${ds}\n\n${lines.join('\n')||'დავალება არ არის'}`;
+}
+const linksFor=(text,title)=>recipients().map(to=>
+  `<a class="btn wa sm" target="_blank" rel="noopener" href="${waUrl(to,text)}" data-to="${to}" data-title="${esc(title)}">💬 ${RECIP[to]}</a>`).join('');
+function logSend(to,title){
+  S.log.push({ts:Date.now(),to,title,d:viewDate});
+  if(S.log.length>100) S.log=S.log.slice(-100);
+  save(); renderLog(); const dot=$('#alDot'); if(dot) dot.parentElement.classList.remove('has-dot');
+}
+function renderLog(){
+  const items=S.log.slice(-15).reverse();
+  const el=$('#alLog'); if(!el) return;
+  el.innerHTML=items.length?items.map(l=>{
+    const t=new Date(l.ts);
+    return `<div class="note-item"><div style="flex:1"><b>${pad(t.getHours())}:${pad(t.getMinutes())}</b> → ${RECIP[l.to]} · ${esc(l.title)} <span class="small">(${l.d})</span></div></div>`;
+  }).join(''):'<p class="small empty-state"><span class="emoji">📭</span>გაგზავნილი შეტყობინება ჯერ არ არის.</p>';
+}
+$('#alClearLog').onclick=()=>{
+  if(!S.log.length) return;
+  if(confirm('გაგზავნის ისტორია გაიწმინდოს?')){S.log=[];save();renderLog();toast('ისტორია გასუფთავდა')}
+};
+function renderAlerts(){
+  const from=$('#alFrom').value||'00:00', to=$('#alTo').value||'23:59';
+  const lbl=$('#alDateLabel'); if(lbl) lbl.textContent=`${DAYS[parse(viewDate).getDay()]}, ${viewDate}`;
+  const items=itemsFor(viewDate).filter(x=>toM(x.s)>=toM(from)&&toM(x.s)<=toM(to));
+  const done=S.checks[viewDate]||{};
+  const list=$('#alList'); if(!list) return;
+  list.innerHTML=items.map(x=>`
+    <div class="al-item">
+      <time>${x.s}${x.e?'–'+x.e:''}</time>
+      <div class="body"><b>${esc(x.t)}</b> <span class="tag t-${x.w}">${WHO[x.w]}</span>${done[x.id]?' <span class="small">✅</span>':''}
+        ${x.n?`<small class="small" style="display:block">${esc(x.n)}</small>`:''}</div>
+      <div class="al-links">${linksFor(itemText(x,viewDate),x.t)}</div>
+    </div>`).join('')||'<p class="small empty-state"><span class="emoji">✅</span>ამ დროის ფანჯარაში დავალება არ არის.</p>';
+  renderLog();
+}
+$('#alDaySum').onclick=()=>{
+  const from=$('#alFrom').value||'00:00', to=$('#alTo').value||'23:59';
+  $('#alOut').innerHTML=linksFor(summaryText(viewDate,from,to),'დღის შეჯამება');
+  toast('აირჩიეთ მიმღები — WhatsApp გაიხსნება');
+};
+$('#alNext').onclick=()=>{
+  const now=new Date(), isToday=viewDate===iso(now), nowM=now.getHours()*60+now.getMinutes();
+  const done=S.checks[viewDate]||{};
+  const next=itemsFor(viewDate).find(x=>(!isToday||toM(x.s)>=nowM)&&!done[x.id]);
+  if(!next){$('#alOut').innerHTML='<p class="small">შემდეგი დავალება ვერ მოიძებნა.</p>';return}
+  $('#alOut').innerHTML=linksFor(itemText(next,viewDate),next.t);
+};
+$('#alSendAll').onclick=()=>{
+  const from=$('#alFrom').value||'00:00', to=$('#alTo').value||'23:59';
+  const items=itemsFor(viewDate).filter(x=>toM(x.s)>=toM(from)&&toM(x.s)<=toM(to));
+  if(!items.length){toast('დავალება არ არის');return}
+  const combined=items.map((x,i)=>`${i+1}. ${itemText(x,viewDate)}`).join('\n\n---\n\n');
+  $('#alOut').innerHTML=linksFor(combined,`${items.length} დავალება`);
+  toast(`მომზადდა ${items.length} დავალება`);
+};
+['#alOut','#alList'].forEach(sel=>{
+  const el=$(sel); if(el) el.addEventListener('click',e=>{
+    const a=e.target.closest('a[data-to]'); if(a) logSend(a.dataset.to,a.dataset.title);
+  });
+});
+['#alFrom','#alTo','#alRecip'].forEach(id=>{const el=$(id); if(el) el.addEventListener('change',renderAlerts)});
+function updateAlertDot(){
+  const now=new Date(), date=iso(now), nowM=now.getHours()*60+now.getMinutes();
+  const done=S.checks[date]||{};
+  const due=itemsFor(date).some(x=>!done[x.id]&&toM(x.s)-nowM>=0&&toM(x.s)-nowM<=S.lead);
+  const dot=$('#alDot'); if(dot) dot.parentElement.classList.toggle('has-dot',due);
+}
+
+/* ---------- დღეს ---------- */
+let viewDate=iso(new Date()), personFilter=S.personFilter||'all', scrolledOnce=false;
+const getDaily=d=>S.daily[d]||{water:0,mood:0};
+const setDaily=(d,patch)=>{S.daily[d]={...getDaily(d),...patch};save()};
+
+function renderTimeline(items,done,isToday,nowM){
+  const el=$('#dayTimeline'); if(!el) return;
+  const START=6*60, END=24*60, span=END-START;
+  const ROW_H=18, PAD=3;
+
+  // Prepare intervals and assign lanes so overlapping events don't stack text
+  const segs=items.map(x=>{
+    const s=toM(x.s), e=x.e?toM(x.e):s+30;
+    return {x,s,e,lane:0};
+  }).filter(o=>o.s<END&&o.e>START);
+
+  // Greedy lane assignment
+  const laneEnds=[];
+  segs.forEach(o=>{
+    let lane=0;
+    while(lane<laneEnds.length && laneEnds[lane]>o.s) lane++;
+    o.lane=lane;
+    laneEnds[lane]=o.e;
+  });
+  const laneCount=Math.max(1,laneEnds.length);
+  el.style.height=(laneCount*ROW_H+PAD*2)+'px';
+
+  let html='';
+  // hour marks first (behind)
+  for(let h=6;h<=24;h+=2){
+    html+=`<div class="hour-mark" style="left:${((h*60-START)/span)*100}%"></div>`;
+  }
+  segs.forEach(o=>{
+    const left=Math.max(0,((o.s-START)/span)*100);
+    const right=Math.min(100,((o.e-START)/span)*100);
+    const width=Math.max(0.4,right-left);
+    if(left>=100) return;
+    const isDone=!!done[o.x.id];
+    const isNow=isToday&&o.s<=nowM&&o.e>nowM;
+    const isPast=isToday&&o.e<nowM;
+    const cls=`seg w-${o.x.w}${isDone?' done':''}${isNow?' now':''}${isPast?' past':''}`;
+    const top=PAD+o.lane*ROW_H;
+    // Show label only if segment is wide enough for readable text
+    const label=width>=7?esc(o.x.t.slice(0,width>=14?18:10)):'';
+    const tip=`${o.x.s}${o.x.e?'–'+o.x.e:''} · ${o.x.t} (${WHO[o.x.w]})`;
+    html+=`<div class="${cls}" style="left:${left}%;width:${width}%;top:${top}px;height:${ROW_H-3}px" title="${esc(tip)}">${label}</div>`;
+  });
+  if(isToday&&nowM>=START&&nowM<=END){
+    html+=`<div class="nowline" style="left:${((nowM-START)/span)*100}%"></div>`;
+  }
+  el.innerHTML=html;
+}
+
+function renderToday(){
+  const d=parse(viewDate), items=itemsFor(viewDate), done=S.checks[viewDate]||{};
+  const now=new Date(), isToday=viewDate===iso(now), nowM=now.getHours()*60+now.getMinutes();
+  let curId=null;
+  if(isToday) items.forEach(x=>{if(toM(x.s)<=nowM) curId=x.id});
+
+  const doneN=items.filter(x=>done[x.id]).length, total=items.length;
+  const pct=total?Math.round(doneN/total*100):0;
+  const dt=$('#dayTitle'); if(dt) dt.textContent=`${DAYS[d.getDay()]} · ${viewDate}`;
+  const dk=$('#dayKind'); if(dk) dk.textContent=isWeekend(d)?'შაბათ-კვირის რეჟიმი':'სასკოლო დღე';
+  const pb=$('#progressBar'); if(pb) pb.style.width=pct+'%';
+  const pp=$('#progressPct'); if(pp) pp.textContent=pct+'%';
+  const pl=$('#progressLabel'); if(pl) pl.textContent=`შესრულება (${doneN}/${total})`;
+  const sd=$('#statDone'); if(sd) sd.textContent=doneN;
+  const sl=$('#statLeft'); if(sl) sl.textContent=total-doneN;
+  const next=isToday?items.find(x=>toM(x.s)>nowM&&!done[x.id]):null;
+  const sn=$('#statNext'); if(sn) sn.textContent=next?next.s:(isToday&&total&&doneN===total?'✓':'—');
+
+  renderTimeline(items,done,isToday,nowM);
+
+  // Quick actions
+  const qa=$('#quickActions');
+  if(qa){
+    if(isToday&&total>doneN){
+      qa.innerHTML=`<button class="btn sm" id="markRemaining" type="button">✅ დარჩენილის მონიშვნა</button>`;
+      const btn=$('#markRemaining');
+      if(btn) btn.onclick=()=>{
+        if(!confirm(`მონიშნოს ${total-doneN} დარჩენილი დავალება?`)) return;
+        const c=S.checks[viewDate]=S.checks[viewDate]||{};
+        items.forEach(x=>{if(!c[x.id]) c[x.id]=true});
+        save(); renderToday(); updateAlertDot(); updateStreak(); toast('დარჩენილი დავალებები მონიშნულია');
+      };
+    }else qa.innerHTML='';
+  }
+
+  const list=items.filter(x=>matchesPerson(x.w,personFilter));
+  const dl=$('#dayList');
+  if(dl){
+    dl.innerHTML=list.length?list.map(x=>{
+      const sM=toM(x.s), isDone=!!done[x.id], isNow=x.id===curId;
+      const isPast=isToday&&sM<nowM&&!isNow;
+      const soon=isToday&&!isDone&&sM>=nowM&&sM-nowM<=S.lead;
+      return `<div class="item${isNow?' now':''}${isPast?' past':''}${isDone?' done':''}${soon?' soon':''}">
+        <input type="checkbox" data-id="${esc(x.id)}" ${isDone?'checked':''} aria-label="შესრულებულია">
+        <time>${x.s}${x.e?'–'+x.e:''}</time>
+        <div class="body"><b>${esc(x.t)}</b><span class="tag t-${x.w}">${x.custom?'+ ':''}${WHO[x.w]}</span>${x.n?`<small>${esc(x.n)}</small>`:''}</div>
+        ${x.custom?`<button class="btn danger icon noprint" data-del="${esc(x.id)}" type="button" aria-label="წაშლა">×</button>`:''}
+      </div>`;
+    }).join(''):'<p class="small empty-state"><span class="emoji">📭</span>ამ ფილტრზე დავალება არ არის.</p>';
+
+    $$('#dayList input[type=checkbox]').forEach(el=>el.onchange=()=>{
+      const c=S.checks[viewDate]=S.checks[viewDate]||{};
+      if(el.checked) c[el.dataset.id]=true; else delete c[el.dataset.id];
+      save(); renderToday(); updateAlertDot(); updateStreak();
+    });
+    $$('#dayList [data-del]').forEach(b=>b.onclick=()=>{
+      const id=b.dataset.del;
+      S.extra[viewDate]=(S.extra[viewDate]||[]).filter(e=>e.id!==id);
+      if(S.checks[viewDate]) delete S.checks[viewDate][id];
+      save(); renderToday(); toast('მოვლენა წაიშალა');
+    });
+  }
+  if(isToday&&!scrolledOnce){
+    const el=$('#dayList .now'); if(el) el.scrollIntoView({block:'center',behavior:'smooth'});
+    scrolledOnce=true;
+  }
+  renderWater(); renderMood(); renderNotes(); updateAlertDot();
+}
+function renderWater(){
+  const d=getDaily(viewDate), max=8;
+  const wb=$('#waterBtns'); if(!wb) return;
+  wb.innerHTML=Array.from({length:max},(_,i)=>
+    `<button type="button" class="${i<d.water?'filled':''}" data-w="${i+1}" aria-label="${i+1} ჭიქა">💧</button>`).join('');
+  const wl=$('#waterLabel'); if(wl) wl.textContent=`${d.water} / ${max} ჭიქა`;
+  $$('#waterBtns button').forEach(b=>b.onclick=()=>{
+    const v=+b.dataset.w, cur=getDaily(viewDate).water;
+    setDaily(viewDate,{water:cur===v?v-1:v}); renderWater();
+  });
+}
+function renderMood(){
+  const d=getDaily(viewDate);
+  $$('#moodBtns button').forEach(b=>{
+    b.classList.toggle('on',+b.dataset.m===d.mood);
+    b.onclick=()=>{setDaily(viewDate,{mood:d.mood===+b.dataset.m?0:+b.dataset.m});renderMood()};
+  });
+}
+function renderNotes(){
+  const indexed=S.notes.map((n,idx)=>({...n,idx}));
+  const todays=indexed.filter(n=>n.d===viewDate).reverse();
+  const older=indexed.filter(n=>n.d!==viewDate).slice(-8).reverse();
+  let html=todays.length?todays.map(n=>`<div class="note-item"><div style="flex:1"><b>${n.d}</b> — ${esc(n.t)}</div>
+    <button class="btn danger sm noprint" data-idx="${n.idx}" type="button" aria-label="წაშლა">×</button></div>`).join('')
+    :'<p class="small empty-state"><span class="emoji">📝</span>ამ დღეს ჩანაწერი არ არის.</p>';
+  if(older.length) html+='<h3 class="small" style="margin-top:12px">ბოლო ჩანაწერები</h3>'+older.map(n=>
+    `<div class="note-item"><div style="flex:1"><b>${n.d}</b> — ${esc(n.t)}</div></div>`).join('');
+  const el=$('#notes'); if(el) el.innerHTML=html;
+  $$('#notes [data-idx]').forEach(b=>b.onclick=()=>{
+    if(confirm('ჩანაწერი წაიშალოს?')){S.notes.splice(+b.dataset.idx,1);save();renderNotes()}
+  });
+}
+$$('#personFilter button').forEach(b=>b.onclick=()=>{
+  personFilter=b.dataset.p;
+  S.personFilter=personFilter; save();
+  $$('#personFilter button').forEach(x=>x.classList.toggle('on',x.dataset.p===personFilter));
+  renderToday();
+});
+// restore filter UI
+$$('#personFilter button').forEach(x=>x.classList.toggle('on',x.dataset.p===personFilter));
+
+function setView(ds){viewDate=ds;scrolledOnce=false;renderToday();renderAlerts()}
+$('#prevDay').onclick=()=>setView(iso(addDays(parse(viewDate),-1)));
+$('#nextDay').onclick=()=>setView(iso(addDays(parse(viewDate),1)));
+$('#toToday').onclick=()=>setView(iso(new Date()));
+$('#addNote').onclick=()=>{
+  const t=$('#noteText').value.trim(); if(!t)return;
+  S.notes.push({d:viewDate,t}); save(); $('#noteText').value=''; renderNotes(); toast('ჩანაწერი დაემატა');
+};
+$('#noteText').addEventListener('keydown',e=>{if(e.key==='Enter')$('#addNote').click()});
+$('#cAdd').onclick=()=>{
+  const s=$('#cStart').value, e=$('#cEnd').value, title=$('#cTitle').value.trim();
+  if(!s||!title){toast('შეიყვანეთ დაწყების დრო და სათაური');return}
+  const item={id:'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),s,e:e||'',w:$('#cWho').value,t:title,n:$('#cNote').value.trim()};
+  S.extra[viewDate]=[...(S.extra[viewDate]||[]),item];
+  save(); ['#cStart','#cEnd','#cTitle','#cNote'].forEach(id=>{const el=$(id); if(el) el.value=''});
+  renderToday(); renderAlerts(); toast('მოვლენა დაემატა');
+};
+
+/* ---------- ძილი ---------- */
+const sleepMin=r=>((toM(r.wake)-toM(r.bed))+1440)%1440;
+function sleepDefaults(date,child){
+  const next=addDays(parse(date),1);
+  return{
+    bed:isWeekend(parse(date))?'22:00':'21:00',
+    wake:child==='boy'?(isWeekend(next)?'08:59':'07:59'):(isWeekend(next)?'10:00':'09:00')
+  };
+}
+function fillSleepForm(){
+  const date=$('#slDate').value||iso(new Date()), child=$('#slChild').value;
+  const ex=S.sleep.find(r=>r.d===date&&r.c===child), def=sleepDefaults(date,child);
+  const bed=$('#slBed'), wake=$('#slWake');
+  if(bed) bed.value=ex?ex.bed:def.bed;
+  if(wake) wake.value=ex?ex.wake:def.wake;
+}
+function renderSleep(){
+  const ss=$('#sleepStats'); if(!ss) return;
+  ss.innerHTML=['girl','boy'].map(c=>{
+    const recs=S.sleep.filter(r=>r.c===c).sort((a,b)=>a.d.localeCompare(b.d)).slice(-7);
+    const avg=recs.length?Math.round(recs.reduce((s,r)=>s+sleepMin(r),0)/recs.length):0;
+    return `<div class="metric"><strong>${recs.length?fmtDur(avg):'—'}</strong>${CH[c].name} · ${recs.length} ღამე</div>`;
+  }).join('');
+  const rows=S.sleep.map((r,i)=>({...r,i})).sort((a,b)=>b.d.localeCompare(a.d)||a.c.localeCompare(b.c)).slice(0,40);
+  const sr=$('#sleepRows'); if(!sr) return;
+  sr.innerHTML=rows.length?rows.map(r=>`<tr><td>${r.d}</td><td>${CH[r.c].name}</td><td>${r.bed}</td><td>${r.wake}</td><td>${fmtDur(sleepMin(r))}</td>
+    <td class="noprint"><button class="btn danger sm" data-del="${r.i}" type="button">წაშლა</button></td></tr>`).join('')
+    :'<tr><td colspan="6" class="small">ჩანაწერი ჯერ არ არის.</td></tr>';
+  $$('#sleepRows [data-del]').forEach(b=>b.onclick=()=>{S.sleep.splice(+b.dataset.del,1);save();renderSleep()});
+}
+const slDate=$('#slDate'); if(slDate) slDate.value=iso(new Date());
+$('#slChild').onchange=fillSleepForm;
+$('#slDate').onchange=fillSleepForm;
+$('#slSave').onclick=()=>{
+  const d=$('#slDate').value, c=$('#slChild').value, bed=$('#slBed').value, wake=$('#slWake').value;
+  if(!d||!bed||!wake){toast('შეავსეთ თარიღი და ორივე დრო');return}
+  S.sleep=S.sleep.filter(r=>!(r.d===d&&r.c===c));
+  S.sleep.push({d,c,bed,wake}); save(); renderSleep(); toast('ძილი შეინახა');
+};
+
+/* ---------- სავაჭრო სია ---------- */
+function renderShop(){
+  const box=$('#shopBox'); if(!box) return;
+  box.innerHTML=SHOP.map(i=>`<label><input type="checkbox" data-s="${esc(i)}" ${S.shop[i]?'checked':''}>${esc(i)}</label>`).join('');
+  $$('#shopBox input').forEach(el=>el.onchange=()=>{
+    if(el.checked) S.shop[el.dataset.s]=true; else delete S.shop[el.dataset.s];
+    save(); updateShopLink();
+  });
+  updateShopLink();
+}
+function updateShopLink(){
+  const picked=SHOP.filter(i=>S.shop[i]);
+  const text='🛒 სავაჭრო სია:\n'+(picked.map(i=>`• ${i}`).join('\n')||'ცარიელია');
+  const link=$('#shopWa'); if(link) link.href=`https://wa.me/?text=${encodeURIComponent(text)}`;
+}
+$('#shopWa').addEventListener('click',e=>{
+  if(!Object.keys(S.shop).length){e.preventDefault();toast('აირჩიეთ პროდუქტები')}
+});
+$('#shopClear').onclick=()=>{
+  if(!Object.keys(S.shop).length) return;
+  if(!confirm('სავაჭრო სია გასუფთავდეს?')) return;
+  S.shop={};save();renderShop();toast('სია გასუფთავდა');
+};
+
+/* ---------- კვირა ---------- */
+function weekDates(){
+  const today=new Date(), day=today.getDay()||7, mon=addDays(today,1-day);
+  return Array.from({length:7},(_,i)=>iso(addDays(mon,i)));
+}
+function renderWeek(){
+  const names=['ორშაბათი','სამშაბათი','ოთხშაბათი','ხუთშაბათი','პარასკევი','შაბათი','კვირა'];
+  const todayS=iso(new Date()), wds=weekDates(), pastDays=wds.filter(ds=>ds<=todayS);
+  let totalDone=0,totalItems=0,best={pct:-1,name:''},worst={pct:101,name:''};
+  pastDays.forEach(ds=>{
+    const items=itemsFor(ds), done=S.checks[ds]||{};
+    const doneN=items.filter(x=>done[x.id]).length;
+    totalDone+=doneN; totalItems+=items.length;
+    const pct=items.length?Math.round(doneN/items.length*100):0;
+    const idx=wds.indexOf(ds);
+    if(pct>best.pct) best={pct,name:names[idx]};
+    if(pct<worst.pct) worst={pct,name:names[idx]};
+  });
+  const avgPct=totalItems?Math.round(totalDone/totalItems*100):0;
+  const avgClass=avgPct>=80?'good':avgPct>=50?'amber':'';
+  const ws=$('#weekStats'); if(ws) ws.innerHTML=`
+    <div class="metric ${avgClass}"><strong>${avgPct}%</strong>საშუალო შესრულება</div>
+    <div class="metric"><strong>${totalDone}/${totalItems}</strong>დავალება შესრულდა</div>
+    <div class="metric good"><strong>${best.pct>=0?best.pct+'%':'—'}</strong>საუკეთესო: ${best.name||'—'}</div>
+    <div class="metric amber"><strong>${worst.pct<=100?worst.pct+'%':'—'}</strong>ყველაზე დაბალი: ${worst.name||'—'}</div>`;
+
+  const wb=$('#weekBars'); if(wb) wb.innerHTML=wds.map((ds,i)=>{
+    const items=itemsFor(ds), done=S.checks[ds]||{};
+    const doneN=items.filter(x=>done[x.id]).length, pct=items.length?Math.round(doneN/items.length*100):0;
+    const future=ds>todayS, cls=pct>=80?'good':pct>=50?'mid':'low';
+    return `<div class="between" style="margin:6px 0">
+      <span style="min-width:100px">${names[i]}</span>
+      <div class="bar" style="flex:1"><span class="${cls}" style="width:${future?0:pct}%"></span></div>
+      <span class="small" style="min-width:95px;text-align:right">${future?'—':`${doneN}/${items.length} (${pct}%)`}</span></div>`;
+  }).join('');
+
+  const rows=[['ორშ.–პარ.',WD],['შაბათი',SA],['კვირა',SU]];
+  const line=x=>`<div>${x.s}${x.e?'–'+x.e:''} · ${esc(x.t)}</div>`;
+  const wr=$('#weekRows'); if(wr) wr.innerHTML=rows.map(([n,l])=>{
+    const f=w=>l.filter(x=>x.w===w).map(line).join('')||'—';
+    const parents=l.filter(x=>['adult','ana','levan'].includes(x.w)).map(line).join('')||'—';
+    return `<tr><td>${n}</td><td>${f('boy')}</td><td>${f('girl')}</td><td>${parents}</td></tr>`;
+  }).join('');
+
+  const wk=wds[0];
+  $$('#weekChecks input').forEach(el=>{
+    el.checked=!!(S.weekChecks[wk]||{})[el.dataset.wk];
+    el.onchange=()=>{S.weekChecks[wk]=S.weekChecks[wk]||{};S.weekChecks[wk][el.dataset.wk]=el.checked;save()};
+  });
+}
+
+/* ---------- ზრდა ---------- */
+function renderChart(k,rows){
+  const hs=rows.filter(r=>r.h!=null), ws=rows.filter(r=>r.w!=null);
+  const gc=$('#gChart'); if(!gc) return;
+  if(hs.length<2&&ws.length<2){gc.innerHTML='<p class="small empty-state"><span class="emoji">📈</span>გრაფიკისთვის საჭიროა მინიმუმ ორი გაზომვა.</p>';return}
+  const W=640,H=260,P=40,maxA=Math.max(...rows.map(r=>ageMonths(r.d,k)),6);
+  const hv=hs.map(r=>r.h); if(S.target[k]) hv.push(+S.target[k]);
+  const minH=hv.length?Math.floor(Math.min(...hv)-3):0;
+  let maxH=hv.length?Math.ceil(Math.max(...hv)+3):100; if(maxH<=minH) maxH=minH+10;
+  const wv=ws.map(r=>r.w), minW=wv.length?Math.floor(Math.min(...wv)-1):0;
+  let maxW=wv.length?Math.ceil(Math.max(...wv)+1):30; if(maxW<=minW) maxW=minW+5;
+  const x=a=>P+(a/maxA)*(W-2*P), yH=h=>H-P-((h-minH)/(maxH-minH))*(H-2*P), yW=w=>H-P-((w-minW)/(maxW-minW))*(H-2*P);
+
+  let svg=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="ზრდის გრაფიკი">
+    <line class="axis" x1="${P}" y1="${H-P}" x2="${W-P}" y2="${H-P}"/>
+    <line class="axis" x1="${P}" y1="${P}" x2="${P}" y2="${H-P}"/>
+    <text class="ax" x="${P}" y="${H-12}">0 თვე</text>
+    <text class="ax" x="${W-P}" y="${H-12}" text-anchor="end">${maxA} თვე</text>
+    <text class="ax" x="4" y="${P+4}">${maxH} სმ</text>
+    <text class="ax" x="4" y="${H-P}">${minH} სმ</text>`;
+  if(S.target[k]){
+    const ty=yH(+S.target[k]).toFixed(1);
+    svg+=`<line x1="${P}" y1="${ty}" x2="${W-P}" y2="${ty}" stroke="#f59e0b" stroke-dasharray="6 4"/>
+      <text class="ax" x="${W-P}" y="${ty-4}" text-anchor="end" style="fill:#f59e0b">სამიზნე ${S.target[k]} სმ</text>`;
+  }
+  if(hs.length>=2){
+    const pts=hs.map(r=>`${x(ageMonths(r.d,k)).toFixed(1)},${yH(r.h).toFixed(1)}`).join(' ');
+    svg+=`<polyline points="${pts}" fill="none" stroke="#2563eb" stroke-width="2.5"/>`;
+    hs.forEach(r=>{
+      const cx=x(ageMonths(r.d,k)).toFixed(1), cy=yH(r.h).toFixed(1);
+      svg+=`<circle cx="${cx}" cy="${cy}" r="4" fill="#2563eb"><title>${r.d}: ${r.h} სმ</title></circle>
+        <text class="lbl" x="${cx}" y="${(cy-8).toFixed(1)}" text-anchor="middle">${r.h}</text>`;
+    });
+  }
+  if(ws.length>=2){
+    const pts=ws.map(r=>`${x(ageMonths(r.d,k)).toFixed(1)},${yW(r.w).toFixed(1)}`).join(' ');
+    svg+=`<polyline points="${pts}" fill="none" stroke="#16a34a" stroke-width="2" stroke-dasharray="4 3"/>`;
+    ws.forEach(r=>{
+      svg+=`<circle cx="${x(ageMonths(r.d,k)).toFixed(1)}" cy="${yW(r.w).toFixed(1)}" r="3.5" fill="#16a34a"><title>${r.d}: ${r.w} კგ</title></circle>`;
+    });
+  }
+  svg+=`<text class="ax" x="${W-P}" y="${P-10}" text-anchor="end" style="fill:#2563eb">სიმაღლე ●</text>
+    <text class="ax" x="${W-P}" y="${P+6}" text-anchor="end" style="fill:#16a34a">წონა ●</text></svg>`;
+  gc.innerHTML=svg;
+}
+function renderGrowth(){
+  const k=$('#gChild').value;
+  const rows=S.growth[k].map((r,i)=>({...r,i})).sort((a,b)=>a.d.localeCompare(b.d));
+  const gr=$('#gRows'); if(gr) gr.innerHTML=rows.map(r=>`<tr>
+    <td>${r.d}${r.approx?' (~)':''}</td><td>${ageLabel(ageMonths(r.d,k))}</td>
+    <td>${r.h!=null?r.h+' სმ':'—'}</td><td>${r.w!=null?r.w+' კგ':'—'}</td>
+    <td class="noprint"><button class="btn danger sm" data-del="${r.i}" type="button">წაშლა</button></td></tr>`).join('');
+  $$('#gRows [data-del]').forEach(b=>b.onclick=()=>{
+    if(confirm('ეს ჩანაწერი წაიშალოს?')){S.growth[k].splice(+b.dataset.del,1);save();renderGrowth();renderYear()}
+  });
+  const hs=rows.filter(r=>r.h!=null), ws=rows.filter(r=>r.w!=null);
+  let html='';
+  if(hs.length>=2){
+    const a=hs[0],b=hs[hs.length-1],days=(parse(b.d)-parse(a.d))/864e5, dh=b.h-a.h, rate=days>0?dh/(days/365.25):0;
+    html+=`<div class="metric"><strong>${dh>=0?'+':''}${dh.toFixed(1)} სმ</strong>სიმაღლის სხვაობა</div>
+      <div class="metric"><strong>${rate.toFixed(1)} სმ/წელი</strong>წლიური ტემპი</div>`;
+    const tgt=S.target[k];
+    if(tgt){
+      const rem=+tgt-b.h;
+      html+=`<div class="metric"><strong>${rem.toFixed(1)} სმ</strong>სამიზნემდე (${tgt} სმ)${rate>0&&rem>0?`<br><span class="small">მიმდინარე ტემპით ~${(rem/rate).toFixed(1)} წელი</span>`:''}</div>`;
+    }
+  }else html+='<p class="small">ტემპის გამოსათვლელად დაამატეთ მინიმუმ ორი სიმაღლის გაზომვა.</p>';
+  if(ws.length>=2){
+    const dw=ws[ws.length-1].w-ws[0].w;
+    html+=`<div class="metric"><strong>${dw>=0?'+':''}${dw.toFixed(1)} კგ</strong>წონის ცვლილება</div>`;
+  }
+  const gs=$('#gStats'); if(gs) gs.innerHTML=html;
+  renderChart(k,rows);
+}
+$('#gChild').onchange=renderGrowth;
+$('#gAdd').onclick=()=>{
+  const k=$('#gChild').value,d=$('#gDate').value,h=$('#gH').value,w=$('#gW').value;
+  if(!d||(!h&&!w)){toast('შეიყვანეთ თარიღი და სიმაღლე ან წონა');return}
+  if(d<CH[k].birth){toast('თარიღი დაბადების თარიღამდეა');return}
+  S.growth[k].push({d,h:h?Number(h):undefined,w:w?Number(w):undefined});
+  save(); $('#gH').value=''; $('#gW').value=''; renderGrowth(); renderYear(); toast('გაზომვა დაემატა');
+};
+$('#gCsv').onclick=()=>{
+  const k=$('#gChild').value;
+  const rows=[['თარიღი','ასაკი (თვე)','სიმაღლე სმ','წონა კგ'],
+    ...S.growth[k].slice().sort((a,b)=>a.d.localeCompare(b.d)).map(r=>[r.d,ageMonths(r.d,k),r.h??'',r.w??''])];
+  const csv='\uFEFF'+rows.map(r=>r.map(v=>`"${String(v).replaceAll('"','""')}"`).join(',')).join('\n');
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+  a.download=`growth-${k}-${iso(new Date())}.csv`; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+};
+
+/* ---------- წელი ---------- */
+function renderYear(){
+  const y=$('#yYear').value;
+  const cell=(k,p,date)=>{
+    const r=S.growth[k].filter(x=>x.d.startsWith(p)).pop()||{};
+    return `<td>${ageLabel(ageMonths(date,k))}</td>
+      <td><input type="number" step="0.1" data-k="${k}" data-p="${p}" data-f="h" value="${r.h??''}" aria-label="სიმაღლე" inputmode="decimal"></td>
+      <td><input type="number" step="0.1" data-k="${k}" data-p="${p}" data-f="w" value="${r.w??''}" aria-label="წონა" inputmode="decimal"></td>`;
+  };
+  const yr=$('#yRows'); if(!yr) return;
+  yr.innerHTML=MONTHS.map((n,i)=>{
+    const p=`${y}-${pad(i+1)}`, date=`${p}-15`;
+    return `<tr><td>${n}</td>${cell('girl',p,date)}${cell('boy',p,date)}</tr>`;
+  }).join('');
+  $$('#yRows input').forEach(el=>el.addEventListener('change',()=>{
+    const{k,p,f}=el.dataset;
+    let r=S.growth[k].filter(x=>x.d.startsWith(p)).pop();
+    if(!r){ if(el.value==='')return; r={d:`${p}-15`}; S.growth[k].push(r); }
+    if(el.value==='') delete r[f]; else r[f]=Number(el.value);
+    save(); renderGrowth();
+  }));
+}
+$('#yYear').onchange=renderYear;
+
+/* ---------- ძებნა ---------- */
+function renderSearch(){
+  const q=$('#searchInput').value.trim().toLowerCase();
+  const res=$('#searchResults'); if(!res) return;
+  if(q.length<2){res.innerHTML='<p class="small">შეიყვანეთ მინიმუმ 2 სიმბოლო.</p>';return}
+  const hits=[];
+  const hl=s=>esc(s).replace(new RegExp(`(${q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')})`,'gi'),'<mark>$1</mark>');
+  [WD,SA,SU].forEach((sched,si)=>{
+    const dayName=['სასკოლო დღე','შაბათი','კვირა'][si];
+    sched.forEach(x=>{
+      if((x[3]+' '+x[4]).toLowerCase().includes(q)){
+        hits.push(`<div class="search-hit" data-tab="today"><b>📋 ${x[0]} · ${hl(x[3])}</b> <span class="tag t-${x[2]}">${WHO[x[2]]}</span>
+          <div class="small">${dayName}${x[4]?' · '+hl(x[4]):''}</div></div>`);
+      }
+    });
+  });
+  S.notes.slice(-200).reverse().forEach(n=>{
+    if(n.t.toLowerCase().includes(q)){
+      hits.push(`<div class="search-hit" data-tab="today" data-date="${n.d}"><b>📝 ${hl(n.t)}</b><div class="small">${n.d}</div></div>`);
+    }
+  });
+  SHOP.forEach(item=>{
+    if(item.toLowerCase().includes(q)){
+      hits.push(`<div class="search-hit" data-tab="food"><b>🛒 ${hl(item)}</b><div class="small">სავაჭრო სია</div></div>`);
+    }
+  });
+  Object.entries(S.growth).forEach(([k,arr])=>{
+    arr.forEach(r=>{
+      const txt=`${r.d} ${r.h||''} ${r.w||''}`.toLowerCase();
+      if(txt.includes(q)){
+        hits.push(`<div class="search-hit" data-tab="growth"><b>📏 ${CH[k].name} · ${r.d}</b><div class="small">სიმაღლე: ${r.h||'—'} სმ · წონა: ${r.w||'—'} კგ</div></div>`);
+      }
+    });
+  });
+  S.sleep.forEach(r=>{
+    const txt=`${r.d} ${r.bed} ${r.wake} ${CH[r.c].name}`.toLowerCase();
+    if(txt.includes(q)){
+      hits.push(`<div class="search-hit" data-tab="sleep"><b>😴 ${CH[r.c].name} · ${r.d}</b><div class="small">${r.bed} → ${r.wake}</div></div>`);
+    }
+  });
+  if(!hits.length){res.innerHTML='<p class="small empty-state"><span class="emoji">🔎</span>შედეგი ვერ მოიძებნა.</p>';return}
+  res.innerHTML=hits.slice(0,50).join('')+(hits.length>50?`<p class="small">+${hits.length-50} სხვა შედეგი...</p>`:'');
+  $$('#searchResults .search-hit').forEach(el=>el.onclick=()=>{
+    if(el.dataset.date) viewDate=el.dataset.date;
+    show(el.dataset.tab);
+  });
+}
+$('#searchInput').addEventListener('input',renderSearch);
+
+/* ---------- პარამეტრები ---------- */
+function renderSettings(){
+  const lead=$('#leadSel'); if(lead) lead.value=String(S.lead);
+  const sound=$('#soundSel'); if(sound) sound.value=S.sound?'on':'off';
+  const tg=$('#tGirl'); if(tg) tg.value=S.target.girl??'';
+  const tb=$('#tBoy'); if(tb) tb.value=S.target.boy??'';
+  const pa=$('#phAna'); if(pa) pa.value=S.phones.ana||'';
+  const pl=$('#phLevan'); if(pl) pl.value=S.phones.levan||'';
+  const today=iso(new Date());
+  const ag=$('#ageGirl'); if(ag) ag.textContent='ასაკი: '+ageLabel(ageMonths(today,'girl'));
+  const ab=$('#ageBoy'); if(ab) ab.textContent='ასაკი: '+ageLabel(ageMonths(today,'boy'));
+  updateNotifUI();
+  updatePwaUI();
+}
+$('#leadSel').onchange=e=>{S.lead=+e.target.value;save();toast('შეხსენების დრო განახლდა')};
+$('#soundSel').onchange=e=>{S.sound=e.target.value==='on';save()};
+$('#tGirl').onchange=e=>{S.target.girl=+e.target.value||null;save();renderGrowth()};
+$('#tBoy').onchange=e=>{S.target.boy=+e.target.value||null;save();renderGrowth()};
+$('#phAna').onchange=e=>{S.phones.ana=e.target.value.trim();save();renderAlerts();toast('ნომერი შეინახა')};
+$('#phLevan').onchange=e=>{S.phones.levan=e.target.value.trim();save();renderAlerts();toast('ნომერი შეინახა')};
+$('#testNotif').onclick=()=>{
+  if(notifSupported()&&Notification.permission==='default'){
+    Notification.requestPermission().then(p=>{
+      S.notifEnabled=p==='granted'; save(); updateNotifUI();
+      if(p==='granted') sendReminder('ტესტი','შეტყობინებები მუშაობს ✓','test');
+    });
+    return;
+  }
+  sendReminder('ტესტი','შეხსენება მუშაობს ✓','test');
+};
+$('#testSound').onclick=()=>playAlarm();
+
+/* ---------- ექსპორტი / იმპორტი / კოდი ---------- */
+$('#exportData').onclick=()=>{
+  const blob=new Blob([JSON.stringify({...S,v:9},null,2)],{type:'application/json'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob); a.download=`ojaxis-rejimi-${iso(new Date())}.json`;
+  a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000); toast('ექსპორტი მზადაა');
+};
+$('#importBtn').onclick=()=>$('#importFile').click();
+$('#importFile').onchange=e=>{
+  const f=e.target.files[0]; if(!f) return;
+  const r=new FileReader();
+  r.onload=()=>{
+    try{
+      const data=JSON.parse(r.result);
+      if(!data.growth) throw new Error('არასწორი ფორმატი');
+      if(!confirm('იმპორტი ჩაანაცვლებს მიმდინარე მონაცემებს. გაგრძელდეს?')) return;
+      localStorage.setItem(KEY,JSON.stringify(data));
+      S=load(); renderAll(); toast('იმპორტი წარმატებულია');
+    }catch(err){alert('ფაილის წაკითხვა ვერ მოხერხდა: '+err.message)}
+  };
+  r.readAsText(f); e.target.value='';
+};
+$('#downloadCode').onclick=()=>{
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([INITIAL_HTML],{type:'text/html;charset=utf-8'}));
+  a.download='ojaxis-rejimi.html'; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+  toast('კოდი ჩამოიწერა — გახსენით ბრაუზერში');
+};
+$('#copyCode').onclick=async()=>{
+  try{await navigator.clipboard.writeText(INITIAL_HTML);toast('კოდი კოპირებულია')}
+  catch(e){toast('კოპირება ვერ მოხერხდა — გამოიყენეთ ჩამოწერა')}
+};
+$('#clearAll').onclick=()=>{
+  if(!confirm('ყველა მონაცემი წაიშლება. დარწმუნებული ხართ?')) return;
+  if(!confirm('ეს მოქმედება შეუქცევადია. ბოლო დადასტურება?')) return;
+  localStorage.removeItem(KEY);
+  S=load(); renderAll(); toast('მონაცემები წაიშალა');
+};
+
+/* ---------- ჩანართები ---------- */
+const TABS=['today','alerts','sleep','food','week','growth','year','search','settings'];
+function show(id){
+  $$('.panel').forEach(p=>p.classList.toggle('on',p.id===id));
+  $$('nav [data-tab]').forEach(b=>{
+    const active=b.dataset.tab===id;
+    b.classList.toggle('on',active);
+    if(active) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current');
+  });
+  if(id==='today') renderToday();
+  if(id==='alerts') renderAlerts();
+  if(id==='sleep'){fillSleepForm();renderSleep()}
+  if(id==='food') renderShop();
+  if(id==='week') renderWeek();
+  if(id==='growth') renderGrowth();
+  if(id==='year') renderYear();
+  if(id==='search') setTimeout(()=>{$('#searchInput')?.focus()},50);
+  if(id==='settings') renderSettings();
+}
+$$('nav [data-tab]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.tab)));
+
+/* ---------- კლავიატურის მალსახმობები ---------- */
+document.addEventListener('keydown',e=>{
+  if(e.target.matches('input,textarea,select')) return;
+  if(e.ctrlKey||e.metaKey||e.altKey) return;
+  const k=e.key.toLowerCase();
+  if(k>='1'&&k<='7'){ show(TABS[+k-1]); e.preventDefault(); }
+  else if(k==='s'){ show('search'); e.preventDefault(); }
+  else if(k==='p'){ show('settings'); e.preventDefault(); }
+  else if(k==='t'){ $('#toToday')?.click(); e.preventDefault(); }
+  else if(e.key==='ArrowLeft'&&$('#today')?.classList.contains('on')){ $('#prevDay')?.click(); }
+  else if(e.key==='ArrowRight'&&$('#today')?.classList.contains('on')){ $('#nextDay')?.click(); }
+});
+
+/* ---------- nav shadow on scroll ---------- */
+const nav=$('#mainNav');
+if(nav){
+  window.addEventListener('scroll',()=>{
+    nav.classList.toggle('scrolled',window.scrollY>8);
+  },{passive:true});
+}
+
+/* ---------- PWA ---------- */
+let deferredPrompt=null;
+
+function setupServiceWorker(){
+  if(!('serviceWorker' in navigator)) return;
+  if(location.protocol!=='https:' && location.hostname!=='localhost' && location.hostname!=='127.0.0.1') return;
+  navigator.serviceWorker.register('./sw.js').then(reg=>{
+    reg.update().catch(()=>{});
+  }).catch(()=>{});
+}
+
+function updatePwaUI(){
+  const st=$('#pwaStatus'), btn=$('#pwaInstall');
+  if(!st) return;
+  const isStandalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
+  if(isStandalone){
+    st.textContent='✅ აპლიკაცია უკვე დაინსტალირებულია და მუშაობს ცალკე რეჟიმში.';
+    if(btn) btn.style.display='none';
+    return;
+  }
+  if(location.protocol==='file:'){
+    st.textContent='ლოკალური ფაილიდან (file://) დაინსტალირება შეზღუდულია. ატვირთე https-ზე ან გამოიყენე „მთავარ ეკრანზე დამატება“ (iOS Safari / Android Chrome).';
+    if(btn) btn.style.display='none';
+    return;
+  }
+  if(deferredPrompt){
+    st.textContent='შეგიძლიათ დააინსტალიროთ აპლიკაცია მთავარ ეკრანზე.';
+    if(btn) btn.style.display='';
+  }else{
+    st.textContent=navigator.serviceWorker?.controller
+      ? 'ოფლაინ რეჟიმი მზადაა. დასაყენებლად გამოიყენეთ Chrome მენიუ → „აპლიკაციის ინსტალაცია“ / „Add to Home screen“.'
+      : 'დაინსტალირების ღილაკი გამოჩნდება, როცა ბრაუზერი მზად იქნება. ან გამოიყენეთ Chrome მენიუ → „Add to Home Screen“.';
+    if(btn) btn.style.display='none';
+  }
+}
+
+window.addEventListener('beforeinstallprompt',e=>{
+  e.preventDefault();
+  deferredPrompt=e;
+  updatePwaUI();
+});
+window.addEventListener('appinstalled',()=>{
+  deferredPrompt=null;
+  toast('აპლიკაცია დაინსტალირდა ✓');
+  updatePwaUI();
+});
+$('#pwaInstall')?.addEventListener('click',async()=>{
+  if(!deferredPrompt) return;
+  deferredPrompt.prompt();
+  const {outcome}=await deferredPrompt.userChoice;
+  deferredPrompt=null;
+  if(outcome==='accepted') toast('ინსტალაცია დაწყებულია');
+  updatePwaUI();
+});
+
+setupServiceWorker();
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.ready.then(()=>updatePwaUI()).catch(()=>{});
+}
+
+/* ---------- ინიციალიზაცია ---------- */
+function renderAll(){
+  applyTheme();
+  renderToday(); renderAlerts(); renderSleep(); renderShop();
+  renderWeek(); renderGrowth(); renderYear(); renderSettings();
+  renderHeaderMeta();
+}
+const gDate=$('#gDate'); if(gDate) gDate.value=iso(new Date());
+renderAll();
+checkReminders();
+setInterval(checkReminders,15000);
+setInterval(()=>{if(viewDate===iso(new Date())) renderToday()},30000);
+setInterval(updateAlertDot,30000);
+
+window.addEventListener('online',()=>{renderHeaderMeta();toast('ონლაინ ✓')});
+window.addEventListener('offline',()=>{renderHeaderMeta();toast('ოფლაინ რეჟიმი')});
+</script>
+</body>
+</html>
